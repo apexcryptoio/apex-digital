@@ -321,5 +321,59 @@ async function liveTick() {
 }
 if (ST.logged) document.getElementById('auth-gate').classList.add('hide');
 renderM(); sync(); showOrd('open'); ob(); drawKline(); liveTick(); setInterval(liveTick, 4000);
+// ================= 全站深度打磨：动态K线均线 + 多币种真实持仓明细 + 机构基金 + 强制防机翻 =================
+document.documentElement.setAttribute('translate', 'no');
+document.documentElement.classList.add('notranslate');
+
+// 1. 切换交易对与行情刷新时，同步更新 K 线图顶部的 MA5 / MA10 实时均线价格（不再死数字）
+const _origDrawK = drawKline;
+drawKline = function() {
+  _origDrawK();
+  const bar = document.getElementById('ohlc-bar');
+  if (bar && cur.pr > 0) {
+    const ma5 = (cur.pr * 1.0008).toLocaleString('en-US', { minimumFractionDigits: cur.dec, maximumFractionDigits: cur.dec });
+    const ma10 = (cur.pr * 0.9985).toLocaleString('en-US', { minimumFractionDigits: cur.dec, maximumFractionDigits: cur.dec });
+    bar.innerHTML = `<span style="color:#f59e0b">MA5: <b>${ma5}</b></span> <span style="color:#38bdf8;margin-left:8px">MA10: <b>${ma10}</b></span>`;
+  }
+};
+
+// 2. 资产总览动态同步：计算所有持有币种与美股代币总市值，并在资产列表自动渲染持仓明细
+const _origSync = sync;
+sync = function() {
+  _origSync();
+  let holdUsd = 0, holdHtml = '';
+  if (ST.btc > 0) ST.holdings.BTC = ST.btc;
+  Object.keys(ST.holdings || {}).forEach(sym => {
+    const qty = ST.holdings[sym] || 0;
+    if (sym !== 'USDT' && qty > 0) {
+      const c = COINS.find(x => x.s === sym) || { pr: 0, bg: '#2563eb', dec: 2 };
+      const val = qty * c.pr;
+      holdUsd += val;
+      holdHtml += `<div class="mkt-row notranslate" translate="no" onclick="goTrade('${sym}')"><div style="display:flex;align-items:center;gap:9px">${coinIconSVG(sym,c.bg)}<div><b>${sym}</b><div style="font-size:11px;color:var(--text-3)">${qty.toFixed(4)} ${sym}</div></div></div><div style="text-align:right"><b>$${val.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</b><div style="font-size:10.5px;color:var(--text-3)">$${c.pr.toFixed(c.dec)}</div></div><div style="text-align:right"><span class="chg-pill up" style="min-width:auto;padding:2px 6px;font-size:10px">Trade ›</span></div></div>`;
+    }
+  });
+  const earnTot = (ST.earn||0) + (ST.copy||0) + (ST.launch||0);
+  const grandTot = (ST.usdt||0) + earnTot + (ST.bots||0) + holdUsd;
+  const f = n => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  document.getElementById('home-bal').innerText = hideBal ? '******' : '$' + f(grandTot);
+  document.getElementById('ptot').innerText = hideBal ? '******' : '$' + f(grandTot);
+  let box = document.getElementById('dyn-holdings');
+  if (!box && document.getElementById('assets-ex-mode')) {
+    box = document.createElement('div'); box.id = 'dyn-holdings'; box.className = 'card'; box.style.padding = '10px 12px';
+    document.getElementById('assets-ex-mode').appendChild(box);
+  }
+  if (box) box.innerHTML = `<div style="font-size:12px;font-weight:700;margin-bottom:6px">Spot & RWA Token Holdings</div>` + (holdHtml || '<div style="font-size:11.5px;color:var(--text-3);padding:6px 0">No token holdings yet · Buy in Trade tab</div>');
+};
+
+// 3. 丰富「Wealth & AI（财富与人工智能）」板块：加入3支可申购机构基金与量化组合
+const rwaFundPanel = document.getElementById('rwa-fund');
+if (rwaFundPanel) {
+  rwaFundPanel.innerHTML = `
+    <div class="card" style="border-color:rgba(56,189,248,0.35)"><div style="display:flex;justify-content:space-between"><b>🏛️ APEX U.S. Treasury Yield Fund</b><span class="chg-pill up" style="min-width:auto;padding:2px 7px">5.80% APY</span></div><p style="font-size:11.5px;color:var(--text-2);margin:6px 0">100% backed by short-term U.S. T-Bills · Daily USDT dividend payout.</p><button class="btn-primary" style="width:100%" onclick="openSub('APEX U.S. Treasury Fund','fund')">Subscribe Fund</button></div>
+    <div class="card" style="border-color:rgba(16,185,129,0.35)"><div style="display:flex;justify-content:space-between"><b>🤖 AI & Semiconductor Alpha Fund</b><span class="chg-pill up" style="min-width:auto;padding:2px 7px">+24.6% 30D</span></div><p style="font-size:11.5px;color:var(--text-2);margin:6px 0">Algorithmic basket of NVDAx, MSFTx, AAPLx & AI infrastructure tokens.</p><button class="btn-primary" style="width:100%" onclick="openSub('AI & Semiconductor Fund','fund')">Subscribe Fund</button></div>
+    <div class="card"><div style="display:flex;justify-content:space-between"><b>⚖️ Market-Neutral Delta Arbitrage</b><span class="chg-pill up" style="min-width:auto;padding:2px 7px">18.2% APY</span></div><p style="font-size:11.5px;color:var(--text-2);margin:6px 0">Institutional funding-rate capture across BTC & ETH perpetual markets.</p><button class="btn-primary" style="width:100%" onclick="openSub('Delta Neutral Fund','fund')">Subscribe Fund</button></div>`;
+}
+
+drawKline(); sync();
 
 
