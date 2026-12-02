@@ -108,4 +108,53 @@ nav button.active{color:var(--acc);font-weight:600}
   <div class="stitle"><span data-i18n="hot_markets">Live Markets</span><span class="up" style="font-size:10.5px">● Real-Time Feed</span></div>
   <div class="card"><div class="thead"><span>Pair</span><span style="text-align:right">Last Price</span><span style="text-align:right">24h Chg</span></div><div id="hMkt"></div></div>
  </section>
+  <section class="view" id="v-markets">
+  <input class="inp" id="mSearch" oninput="renderMkts()" placeholder="Search BTC, ETH, SOL, BNB, TON, SUI...">
+  <div class="tabs"><button class="tab active" data-i18n="crypto">Spot Crypto</button><button class="tab" onclick="goTab('rwa')" data-i18n="rwa_frac">RWA Shares</button><button class="tab" onclick="openSub('sub-funds')" data-i18n="funds">Funds</button></div>
+  <div class="card"><div class="thead"><span>Market / 24h Vol</span><span style="text-align:right">Price (USDT)</span><span style="text-align:right">24h Chg</span></div><div id="fMkt"></div></div>
+ </section>
+
+ <section class="view" id="v-trade">
+  <div class="tabs"><button class="tab active" id="tm-spot" onclick="setTMode('spot')" data-i18n="spot">Spot</button><button class="tab" id="tm-futures" onclick="setTMode('futures')" data-i18n="futures">Futures</button><button class="tab" id="tm-options" onclick="setTMode('options')">Options</button><button class="tab" id="tm-copy" onclick="setTMode('copy')">Copy Trade</button><button class="tab" id="tm-bots" onclick="setTMode('bots')">Bots</button><button class="tab" id="tm-convert" onclick="setTMode('convert')" data-i18n="convert">Convert</button></div>
+  <div id="pBook">
+   <div class="stitle"><span class="tap" onclick="openModal('pairModal')" style="font-size:15px"><b id="curPair">BTC/USDT</b> <span style="color:var(--acc);font-size:11px">▾</span></span><span class="chip" id="modeBadge">Spot · 0% Maker</span></div>
+   <div class="card">
+    <div class="split">
+     <div>
+      <div class="sbox2"><button class="sbtn buy active" id="sBuy" onclick="setSide('buy')" data-i18n="buy">Buy</button><button class="sbtn sell" id="sSell" onclick="setSide('sell')" data-i18n="sell">Sell</button></div>
+      <select class="inp"><option>Limit Order</option><option>Market Order</option></select>
+      <input class="inp" id="ordPx" type="text" value="60,287.48">
+      <input class="inp" id="ordAmt" type="number" placeholder="Total (USDT)">
+      <div class="pcts"><div class="pct tap" onclick="setPct()">25%</div><div class="pct tap" onclick="setPct()">50%</div><div class="pct tap" onclick="setPct()">75%</div><div class="pct tap" onclick="setPct()">100%</div></div>
+      <label class="muted" style="display:flex;align-items:center;gap:5px;margin-bottom:6px"><input type="checkbox"> TP / SL</label>
+      <div class="muted" style="display:flex;justify-content:space-between"><span>Avail</span><span>0.00 USDT</span></div>
+      <button class="bbuy" id="execBtn" onclick="alertMsg('Order','Please deposit funds and complete Level 1 KYC verification first.')" data-i18n="buy">Buy</button>
+     </div>
+     <div><div class="ob muted"><span>Price</span><span>Qty</span></div><div id="obAsks"></div><div style="margin:5px 0;padding:3px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-weight:700;font-size:12.5px;color:var(--up)" id="obPx">60,287.48</div><div id="obBids"></div><div class="sent"><div></div></div><div style="display:flex;justify-content:space-between;font-size:9.5px;margin-top:2px"><span class="up">B 68%</span><span class="dn">S 32%</span></div></div>
+    </div>
+    <div class="tfs"><span class="tap active" onclick="pickTf(this)">15m</span><span class="tap" onclick="pickTf(this)">1H</span><span class="tap" onclick="pickTf(this)">4H</span><span class="tap" onclick="pickTf(this)">1D</span></div>
+    <canvas class="kline" id="kCan"></canvas>
+   </div>
+   <div class="card"><div class="stitle" style="font-size:12px"><span>Open Orders (0)</span><span class="muted">Order History</span></div><div class="muted" style="text-align:center;padding:8px 0">No active orders</div></div>
+  </div>
+  <div id="pConv" style="display:none" class="card"><div class="muted" style="margin-bottom:8px">Zero-Slippage Instant Convert</div><select class="inp"><option>USDT</option><option>BTC</option><option>ETH</option><option>SOL</option></select><input class="inp" id="cAmt" type="number" oninput="calcConv()" placeholder="Amount"><select class="inp"><option>BTC</option><option>ETH</option><option>SOL</option><option>USDT</option></select><input class="inp" id="cOut" readonly placeholder="Estimated output"><button class="bp" style="width:100%" onclick="alertMsg('Convert','Instant conversion requires available wallet balance.')" data-i18n="confirm">Confirm</button></div>
+  <div id="pExtra" style="display:none" class="card"></div>
+ </section>
+
+ <section class="view" id="v-rwa">
+  <div class="stitle"><span data-i18n="rwa_frac">Fractional Real World Assets</span><span class="chip">Min 0.01 Share</span></div>
+  <div class="card">
+   <div class="row tap" onclick="openRwa('US Treasury Yield Vault',100,'Short-Term US Treasury Bills · Audited Institutional Custody')"><div><b>US Treasury Yield Vault</b><div class="muted">$100.00 / Share · Min 0.01 ($1.00)</div></div><span class="pup">0.01 Min</span></div>
+   <div class="row tap" onclick="openRwa('SG Grade-A Commercial Property',500,'Prime Singapore Commercial Real Estate SPV')"><div><b>SG Grade-A Commercial Property</b><div class="muted">$500.00 / Share · Min 0.01 ($5.00)</div></div><span class="pup">0.01 Min</span></div>
+   <div class="row tap" onclick="openRwa('Allocated Physical Gold Reserve',250,'100% Allocated Physical Bullion · Monthly Vault Audit')"><div><b>Allocated Physical Gold Reserve</b><div class="muted">$250.00 / Share · Min 0.01 ($2.50)</div></div><span class="pup">0.01 Min</span></div>
+  </div>
+ </section>
+
+ <section class="view" id="sub-rwa"><div class="stop"><button class="back" onclick="goTab('rwa')">←</button><b id="rTitle">Fractional RWA</b></div><div class="card"><div class="muted" id="rDesc" style="margin-bottom:8px"></div><div class="row"><span class="muted">Unit Share NAV</span><b id="rNav">$100.00</b></div><div class="row"><span class="muted">Minimum Fraction</span><b>0.01 Share</b></div></div><div class="card"><label class="muted">Purchase Amount (USDT)</label><input class="inp" id="rUsdt" type="number" oninput="calcRwa()" placeholder="Min 1.00 USDT"><div class="row"><span class="muted">Estimated Fractional Shares</span><b style="color:var(--acc)" id="rOut">0.0000 Shares</b></div><button class="bp" style="width:100%;margin-top:8px" onclick="alertMsg('RWA Subscription','Please complete Level 1 KYC verification before subscribing.')">Subscribe Fractional Shares</button></div></section>
+
+ <section class="view" id="v-assets"><div class="hero"><div class="htop"><span data-i18n="est_assets">Total Portfolio Value</span><span class="tap" style="color:var(--acc)" onclick="openSub('sub-account')" data-i18n="account_center">Account & KYC →</span></div><div class="brow"><div class="bnum">0.00</div><span class="muted">USDT</span></div><div class="btns3"><button class="bp" onclick="openSub('sub-deposit')" data-i18n="deposit">Deposit</button><button class="bs" onclick="openSub('sub-withdraw')" data-i18n="withdraw">Withdraw</button><button class="bs" onclick="openConvert()" data-i18n="convert">Convert</button></div></div><div class="card"><div class="row"><div><b>Spot Account</b><div class="muted">Digital Asset Custody</div></div><b>0.00 USDT</b></div><div class="row"><div><b>Futures Account</b><div class="muted">Perpetual Margin</div></div><b>0.00 USDT</b></div><div class="row"><div><b>Fractional RWA</b><div class="muted">Tokenized Asset Shares</div></div><b>0.00 USDT</b></div><div class="row"><div><b>Funds Account</b><div class="muted">Structured Yield Pools</div></div><b>0.00 USDT</b></div></div></section>
+
+ <section class="view" id="sub-account"><div class="stop"><button class="back" onclick="goTab(curTab)">←</button><b data-i18n="account_center">Account Center</b></div><div class="phead"><div class="bav tap" onclick="document.getElementById('avF').click()"><span id="bAvT">A</span><img id="bAvI" alt=""><div class="cam">✎</div><input type="file" id="avF" accept="image/*" style="display:none" onchange="setAv(event)"></div><div><div style="display:flex;align-items:center;gap:7px"><b style="font-size:16px" class="tap" id="nickTxt" onclick="openModal('nickModal')">APEX Member</b><span class="vip">VIP 1</span></div><div class="muted" style="margin-top:3px">UID: 8094216 · <span class="up">Verified Active</span></div></div></div><div class="card"><div class="row tap" onclick="openSub('sub-kyc')"><span data-i18n="menu_kyc">Identity Verification (KYC)</span><span class="muted" id="kycBadge">Level 1 ›</span></div><div class="row tap" onclick="openSub('sub-sec')"><span data-i18n="menu_sec">Security</span><span class="muted">›</span></div><div class="row tap" onclick="openSub('sub-invite')"><span data-i18n="menu_invite">Invite Friends</span><span class="muted">›</span></div><div class="row tap" onclick="openSub('sub-set')"><span data-i18n="menu_set">Settings</span><span class="muted" id="langBadge">English ›</span></div><div class="row tap" onclick="openSub('sub-about')"><span data-i18n="menu_about">About Us & Compliance</span><span class="muted">›</span></div></div></section>
+
+ 
 
