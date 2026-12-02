@@ -3,16 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#070b12">
 <title>APEX DIGITAL</title>
 <style>
 :root{--bg:#070b12;--card:#0d131f;--card2:#131b2b;--line:#1b2638;--line2:#26354d;--txt:#f8fafc;--sub:#8494ad;--blue:#2563eb;--cyan:#0ea5e9;--acc:#38bdf8;--up:#0ecb81;--dn:#f6465d}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;padding-bottom:68px;font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums;background-image:radial-gradient(ellipse at 50% -15%,rgba(14,165,233,0.16),transparent 50%)}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:68px;font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums}
 button,input,select{font-family:inherit;outline:none;color:inherit}
 button,.tap{cursor:pointer}
-header{padding:9px 12px;display:flex;align-items:center;gap:9px;position:sticky;top:0;z-index:40;background:rgba(7,11,18,0.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid rgba(56,189,248,0.45);flex-shrink:0}
+header{padding:9px 12px;display:flex;align-items:center;gap:9px;position:sticky;top:0;z-index:40;background:rgba(7,11,18,0.95);border-bottom:1px solid var(--line)}
+.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
 .av img{width:100%;height:100%;object-fit:cover;display:none}
 .sbox{flex:1;height:31px;background:var(--card);border:1px solid var(--line);border-radius:99px;display:flex;align-items:center;gap:6px;padding:0 11px;color:var(--sub);font-size:11.5px}
 .ibtn{background:var(--card);border:1px solid var(--line);color:#cbd5e1;width:31px;height:31px;border-radius:9px;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
@@ -25,10 +24,10 @@ main{max-width:520px;margin:0 auto;padding:9px 12px}
 .htop{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--sub)}
 .chip{font-size:9.5px;font-weight:700;letter-spacing:.7px;color:var(--acc);background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.28);padding:2px 6px;border-radius:4px}
 .brow{display:flex;align-items:baseline;gap:6px;margin:5px 0 11px}
-.bnum{font-size:27px;font-weight:700;letter-spacing:-0.5px}
+.bnum{font-size:27px;font-weight:700}
 .btns3{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:7px}
 .bp{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;border:0;padding:8px;border-radius:7px;font-weight:600;font-size:12px;text-align:center}
-.bs{background:var(--card2);color:#e2e8f0;border:1px solid var(--line2);padding:8px;border-radius:7px;font-weight:500;font-size:12px;text-align:center}
+.bs{background:var(--card2);color:#e2e8f0;border:1px solid var(--line2);padding:8px;border-radius:7px;font-size:12px;text-align:center}
 .g8{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 4px;padding:3px 0 11px;margin-bottom:10px;border-bottom:1px solid var(--line)}
 .gi{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;color:#cbd5e1;text-align:center}
 .gic{width:37px;height:37px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--acc)}
@@ -54,19 +53,18 @@ main{max-width:520px;margin:0 auto;padding:9px 12px}
 .sbtn{border:0;background:none;color:var(--sub);padding:5px;border-radius:4px;font-size:11.5px;font-weight:700}
 .sbtn.buy.active{background:var(--up);color:#fff}.sbtn.sell.active{background:var(--dn);color:#fff}
 .inp{width:100%;background:var(--bg);border:1px solid var(--line2);color:#fff;padding:8px 10px;border-radius:6px;font-size:12px;margin-bottom:7px}
-.inp:focus{border-color:var(--acc)}
 .pcts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:7px}
 .pct{background:var(--bg);border:1px solid var(--line);color:var(--sub);font-size:10px;padding:3px 0;border-radius:4px;text-align:center}
 .bbuy{width:100%;background:var(--up);color:#fff;border:0;padding:9px;border-radius:6px;font-weight:700;margin-top:5px}
 .bsell{width:100%;background:var(--dn);color:#fff;border:0;padding:9px;border-radius:6px;font-weight:700;margin-top:5px}
-.ob{position:relative;display:flex;justify-content:space-between;font-size:10.5px;padding:2.5px 4px;font-family:monospace;overflow:hidden;border-radius:2px}
+.ob{position:relative;display:flex;justify-content:space-between;font-size:10.5px;padding:2.5px 4px;font-family:monospace;overflow:hidden}
 .obd{position:absolute;top:0;right:0;bottom:0;background:rgba(246,70,93,0.14);pointer-events:none}
 .obu{position:absolute;top:0;right:0;bottom:0;background:rgba(14,203,129,0.14);pointer-events:none}
 .sent{display:flex;height:4px;border-radius:2px;overflow:hidden;margin-top:7px;background:var(--dn)}
 .sent div{background:var(--up);width:68%}
 .tfs{display:flex;gap:12px;font-size:10.5px;color:var(--sub);margin:9px 0 5px;padding-top:7px;border-top:1px solid var(--line)}
 .tfs span.active{color:var(--acc);font-weight:700}
-canvas.kline{width:100%;height:132px;background:var(--bg);border:1px solid var(--line);border-radius:6px;display:block}
+canvas.kline{width:100%;height:130px;background:var(--bg);border:1px solid var(--line);border-radius:6px;display:block}
 .phead{display:flex;align-items:center;gap:12px;padding:6px 0 14px;border-bottom:1px solid var(--line);margin-bottom:10px}
 .bav{position:relative;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;overflow:hidden;flex-shrink:0}
 .bav img{width:100%;height:100%;object-fit:cover;display:none}
@@ -74,7 +72,7 @@ canvas.kline{width:100%;height:132px;background:var(--bg);border:1px solid var(-
 .vip{background:linear-gradient(135deg,var(--blue),var(--acc));color:#fff;font-size:10px;font-weight:700;padding:1.5px 7px;border-radius:4px}
 .stop{display:flex;align-items:center;gap:9px;padding:2px 0 10px;border-bottom:1px solid var(--line);margin-bottom:10px}
 .back{background:none;border:0;font-size:17px;padding-right:5px}
-nav{position:fixed;bottom:0;left:0;right:0;height:58px;background:rgba(9,13,22,0.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+nav{position:fixed;bottom:0;left:0;right:0;height:58px;background:rgba(9,13,22,0.96);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:50}
 nav button{border:0;background:none;color:#73849e;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 nav button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 nav button.active{color:var(--acc);font-weight:600}
@@ -85,7 +83,29 @@ nav button.active{color:var(--acc);font-weight:600}
 <body>
 <header>
  <div class="av tap" onclick="openSub('sub-account')"><span id="tAvT">A</span><img id="tAvI" alt=""></div>
- <div class="sbox tap" onclick="goTab('markets')">
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-  <span>Search BTC, ETH, RWA Shares...</span>
- </div>
+ <div class="sbox tap" onclick="goTab('markets')"><span>Search BTC, ETH, RWA Shares...</span></div>
+ <button class="ibtn" onclick="openSub('sub-support')"><span class="dot"></span><svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></button>
+</header>
+<main>
+ <section class="view active" id="v-home">
+  <div class="nbar tap" onclick="openSub('sub-about')"><span class="ntag">LIVE</span><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">APEX DIGITAL Institutional Custody & Fractional RWA Engine</span><span class="muted">›</span></div>
+    <div class="hero">
+   <div class="htop"><span><span data-i18n="est_assets">Est. Total Assets</span> · <span class="tap" style="color:var(--acc)" onclick="toggleBal()" id="eyeBtn">Hide</span></span><span class="chip">APEX DIGITAL</span></div>
+   <div class="brow"><div class="bnum" id="balVal">0.00</div><span class="muted" style="font-weight:600">USDT</span></div>
+   <div class="btns3"><button class="bp" onclick="openSub('sub-deposit')" data-i18n="deposit">Deposit</button><button class="bs" onclick="openSub('sub-withdraw')" data-i18n="withdraw">Withdraw</button><button class="bs" onclick="openConvert()" data-i18n="convert">Convert</button></div>
+  </div>
+  <div class="g8">
+   <div class="gi tap" onclick="goTab('trade')"><div class="gic"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div><span data-i18n="spot">Spot</span></div>
+   <div class="gi tap" onclick="setTMode('futures');goTab('trade')"><div class="gic"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div><span data-i18n="futures">Futures</span></div>
+   <div class="gi tap" onclick="setTMode('options');goTab('trade')"><div class="gic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></div><span>Options</span></div>
+   <div class="gi tap" onclick="goTab('rwa')"><div class="gic"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div><span data-i18n="rwa_frac">RWA Shares</span></div>
+   <div class="gi tap" onclick="setTMode('copy');goTab('trade')"><div class="gic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></div><span>Copy Trade</span></div>
+   <div class="gi tap" onclick="openSub('sub-funds')"><div class="gic"><svg viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></div><span data-i18n="funds">Funds</span></div>
+   <div class="gi tap" onclick="openSub('sub-charity')"><div class="gic"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><span data-i18n="charity">APEX Charity</span></div>
+   <div class="gi tap" onclick="openSub('sub-invite')"><div class="gic"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></div><span data-i18n="invite">Invite</span></div>
+  </div>
+  <div class="strip tap" onclick="goTab('rwa')"><div><b style="font-size:12px">Fractional Real-World Assets (RWA)</b><div class="muted">Audited US Treasury & Physical Gold · From 0.01 Share</div></div><span class="chip">0.01 Min ›</span></div>
+  <div class="stitle"><span data-i18n="hot_markets">Live Markets</span><span class="up" style="font-size:10.5px">● Real-Time Feed</span></div>
+  <div class="card"><div class="thead"><span>Pair</span><span style="text-align:right">Last Price</span><span style="text-align:right">24h Chg</span></div><div id="hMkt"></div></div>
+ </section>
+
