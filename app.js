@@ -156,3 +156,84 @@ function updAddr(type) {
     : `<div class="ibox"><div class="ibox-lbl"><span>Destination Address</span></div><input placeholder="Paste ${c} address"/></div><div class="ibox"><div class="ibox-lbl"><span>Amount</span><span>Fee: ${item.fee}</span></div><input type="number" id="wda" placeholder="100"/></div><button class="btn-primary" style="width:100%" onclick="let v=+document.getElementById('wda').value;if(v>0&&v<=ST.usdt){ST.usdt-=v;ST.tx.unshift({t:'Withdraw ${c}',a:'-'+v+' USDT',tm:new Date().toLocaleTimeString()});save();sync();closeSub();msg('Withdrawal Submitted')}else msg('Invalid Amount')">Confirm Withdraw</button>`;
 }
 function closeSub() { document.getElementById('drw').classList.remove('on'); }
+function setCat(c, b) { cat = c; document.querySelectorAll('#v-markets .stab').forEach(e => e.classList.remove('on')); b.classList.add('on'); renderM(); }
+function setSort(s, b) { srt = s; document.querySelectorAll('#v-markets .sbtn').forEach(e => e.classList.remove('on')); b.classList.add('on'); renderM(); }
+function renderM() {
+  const q = (document.getElementById('q').value || '').toLowerCase();
+  const row = c => `<div class="mkt-row" onclick="goTrade('${c.s}')"><div style="display:flex;align-items:center;gap:9px">${coinIconSVG(c.s,c.bg)}<div><div style="font-weight:700;font-size:13.5px">${c.s}/USDT</div><div style="font-size:11px;color:var(--text-3)">Vol ${c.vol}</div></div></div><div style="text-align:right;font-weight:700;font-size:13.5px">${c.pr.toLocaleString('en-US',{minimumFractionDigits:c.dec,maximumFractionDigits:c.dec})}</div><div style="text-align:right"><span class="chg-pill ${c.chg>=0?'up':'dn'}">${c.chg>=0?'+':''}${c.chg.toFixed(2)}%</span></div></div>`;
+  document.getElementById('hot-list').innerHTML = COINS.slice(0, 5).map(row).join('');
+  let l = COINS.filter(c => c.s.toLowerCase().includes(q));
+  if (cat === 'FAV') l = l.filter(c => c.fav); else if (cat !== 'SPOT') l = l.filter(c => c.cat === cat);
+  if (srt === 'UP') l = [...l].sort((a, b) => b.chg - a.chg);
+  document.getElementById('m-list').innerHTML = l.map(row).join('');
+  document.getElementById('rwa-stock-list').innerHTML = COINS.filter(c => c.cat === 'RWA').map(row).join('');
+  document.getElementById('w3-token-list').innerHTML = COINS.slice(0, 4).map(row).join('');
+}
+function goTrade(s) {
+  cur = COINS.find(c => c.s === s) || COINS[0];
+  document.getElementById('tb').outerHTML = coinIconSVG(cur.s, cur.bg).replace('class="coin-svg"', 'class="coin-svg" id="tb"');
+  document.getElementById('tp').innerText = cur.s + '/USDT';
+  const pFmt = cur.pr.toLocaleString('en-US', { minimumFractionDigits: cur.dec, maximumFractionDigits: cur.dec });
+  document.getElementById('tpr').innerText = pFmt; document.getElementById('mid').innerText = pFmt;
+  document.getElementById('ip').value = cur.pr.toFixed(cur.dec); document.getElementById('is').innerText = cur.s;
+  updBtn(); ob(); drawKline(); goMain('trade');
+}
+function setTMode(m, b) { document.querySelectorAll('#v-trade .stab').forEach(e => e.classList.remove('on')); b.classList.add('on'); document.getElementById('tm').innerText = m; }
+function setSide(s) { side = s; document.getElementById('sb').style.background = s==='buy'?'var(--green)':'none'; document.getElementById('ss').style.background = s==='sell'?'var(--red)':'none'; document.getElementById('subbtn').style.background = s==='buy'?'var(--green)':'var(--red)'; updBtn(); }
+function updBtn() { const d = I18N[document.getElementById('langSel').value] || I18N.en; document.getElementById('subbtn').innerText = (side==='buy'?d.buy:d.sell) + ' ' + cur.s; }
+function fillPct(p) { document.getElementById('ia').value = ((ST.usdt * p) / (+document.getElementById('ip').value || cur.pr)).toFixed(4); }
+function order() {
+  const p = +document.getElementById('ip').value, a = +document.getElementById('ia').value;
+  if (!a || a <= 0) return msg('Enter amount'); if (side==='buy' && p*a > ST.usdt) return msg('Insufficient USDT');
+  if (side==='buy') { ST.usdt -= p*a; if (cur.s==='BTC') ST.btc += a; } else ST.usdt += p*a;
+  ST.ords.unshift({ id: Date.now(), p: cur.s+'/USDT', s: side.toUpperCase(), pr: p, a }); document.getElementById('ia').value = '';
+  save(); sync(); showOrd('open'); msg('Order Placed');
+}
+function showOrd(t, b) {
+  if (b) { b.parentElement.querySelectorAll('.sbtn').forEach(e => e.classList.remove('on')); b.classList.add('on'); }
+  document.getElementById('oc').innerText = ST.ords.length;
+  document.getElementById('obox').innerHTML = t==='open' ? (ST.ords.map(o => `<div class="mkt-row" style="grid-template-columns:1fr auto"><div><b class="${o.s==='BUY'?'up-txt':'dn-txt'}">${o.s} ${o.p}</b><div style="font-size:11px;color:var(--text-3)">${o.pr} × ${o.a}</div></div><button class="back-btn" onclick="ST.ords=ST.ords.filter(x=>x.id!==${o.id});save();showOrd('open')">Cancel</button></div>`).join('') || 'No open orders') : 'Executed trades settled';
+}
+function ob() {
+  let a = '', b = '';
+  for (let i = 4; i >= 1; i--) a += `<div class="ob-row"><div class="ob-bar" style="width:${30+i*14}%;background:var(--red)"></div><span class="dn-txt">${(cur.pr*(1+i*.0004)).toFixed(cur.dec)}</span><span>${(Math.random()*1.5+.1).toFixed(3)}</span></div>`;
+  for (let i = 1; i <= 4; i++) b += `<div class="ob-row"><div class="ob-bar" style="width:${30+i*14}%;background:var(--green)"></div><span class="up-txt">${(cur.pr*(1-i*.0004)).toFixed(cur.dec)}</span><span>${(Math.random()*1.5+.1).toFixed(3)}</span></div>`;
+  document.getElementById('asks').innerHTML = a; document.getElementById('bids').innerHTML = b;
+}
+function setTF(tf, el) { curTF = tf; document.querySelectorAll('.tf-item').forEach(e => e.style.color = 'var(--text-3)'); el.style.color = '#fff'; drawKline(); }
+function toggleInd() { showBoll = !showBoll; document.getElementById('ind-btn').innerText = showBoll ? 'BOLL' : 'MA'; drawKline(); }
+function drawKline() {
+  let bars = '', ma5 = 'M ', ma10 = 'M ', base = 68; lastCandles = [];
+  for (let i = 0; i < 24; i++) {
+    const x = 10 + i * 14.5, d = Math.sin((i + curTF) * 0.85) * 14 + Math.cos(i * 0.4) * 6;
+    const o = base, c = Math.max(18, Math.min(92, base - d)); base = c;
+    const col = c <= o ? '#10b981' : '#f43f5e', y = Math.min(o, c), h = Math.max(3, Math.abs(c - o));
+    lastCandles.push({ o: (cur.pr*(1+(65-o)*.0005)).toFixed(cur.dec), c: (cur.pr*(1+(65-c)*.0005)).toFixed(cur.dec) });
+    bars += `<line x1="${x+4}" y1="${Math.max(8,y-6)}" x2="${x+4}" y2="${Math.min(105,y+h+6)}" stroke="${col}" stroke-width="1.2"/><rect x="${x}" y="${y}" width="8" height="${h}" fill="${col}" rx="1"/>`;
+    ma5 += `${i===0?'':'L '}${x+4} ${(y+3).toFixed(1)} `; ma10 += `${i===0?'':'L '}${x+4} ${(y+9).toFixed(1)} `;
+  }
+  document.getElementById('svg').innerHTML = `${bars}<path d="${ma5}" fill="none" stroke="#f59e0b" stroke-width="1.3"/><path d="${ma10}" fill="none" stroke="#38bdf8" stroke-width="1.3"/>`;
+}
+function inspectCandle(e) { const idx = Math.min(23, Math.max(0, Math.floor((e.offsetX / e.target.clientWidth) * 24))); if (lastCandles[idx]) document.getElementById('ohlc-bar').innerHTML = `<span>O:<b>${lastCandles[idx].o}</b></span> <span>C:<b style="color:var(--green)">${lastCandles[idx].c}</b></span>`; }
+function toggleEye() { hideBal = !hideBal; document.getElementById('eye-btn').innerText = hideBal ? '👁️ Show' : '👁️ Hide'; sync(); }
+function sync() {
+  const tot = ST.usdt + ST.earn + ST.bots + ST.btc * COINS[0].pr;
+  const f = n => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  document.getElementById('home-bal').innerText = hideBal ? '******' : '$' + f(tot);
+  document.getElementById('ptot').innerText = hideBal ? '******' : '$' + f(tot);
+  document.getElementById('psp').innerText = f(ST.usdt); document.getElementById('prw').innerText = f(ST.earn); document.getElementById('pbot').innerText = f(ST.bots);
+  document.getElementById('av').innerText = f(ST.usdt) + ' USDT'; document.getElementById('wu').innerText = f(ST.usdt); document.getElementById('wb').innerText = ST.btc.toFixed(4);
+  document.getElementById('top-avatar').innerHTML = ST.avatar ? `<img src="${ST.avatar}"/>` : ST.name[0].toUpperCase();
+}
+function copyTxt(t) { navigator.clipboard?.writeText(t); msg('Copied: ' + t); }
+function msg(m) { const t = document.getElementById('toast'); t.innerText = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 1800); }
+async function liveTick() {
+  try {
+    const r = await fetch('https://coingecko.com');
+    const j = await r.json();
+    COINS.forEach(c => { if (j[c.id]) { c.pr = j[c.id].usd; c.chg = j[c.id].usd_24h_change || c.chg; } });
+  } catch (e) { COINS.forEach(c => { c.pr = +(c.pr * (1 + (Math.random() - 0.495) * 0.001)).toFixed(c.dec); }); }
+  renderM(); sync(); ob();
+}
+if (ST.logged) document.getElementById('auth-gate').classList.add('hide');
+renderM(); sync(); showOrd('open'); ob(); drawKline(); liveTick(); setInterval(liveTick, 6000);
