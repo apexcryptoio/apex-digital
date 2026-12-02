@@ -1,201 +1,134 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
 <title>APEX DIGITAL</title>
 <style>
-:root{--bg:#070b12;--c1:#0d131f;--c2:#131b2b;--l1:#1b2638;--l2:#26354d;--t:#f8fafc;--s:#8494ad;--b:#2563eb;--c:#0ea5e9;--a:#38bdf8;--u:#0ecb81;--d:#f6465d}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
-body{background:var(--bg);color:var(--t);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:66px;font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums}
-button,input,select{font-family:inherit;outline:none;color:inherit}button,.tap{cursor:pointer}
-header{padding:9px 12px;display:flex;align-items:center;gap:9px;position:sticky;top:0;z-index:40;background:rgba(7,11,18,.95);border-bottom:1px solid var(--l1)}
-.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--b),var(--c));color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
-.av img{width:100%;height:100%;object-fit:cover;display:none}
-.sb{flex:1;height:31px;background:var(--c1);border:1px solid var(--l1);border-radius:99px;display:flex;align-items:center;padding:0 11px;color:var(--s);font-size:11.5px}
-.ib{background:var(--c1);border:1px solid var(--l1);color:#cbd5e1;width:31px;height:31px;border-radius:9px;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
-.dot{position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--u)}
-main{max-width:520px;margin:0 auto;padding:9px 12px}.view{display:none}.view.active{display:block}
-.nb{display:flex;align-items:center;gap:7px;padding:6px 9px;background:var(--c1);border:1px solid var(--l1);border-radius:7px;margin-bottom:9px;font-size:11px;color:#cbd5e1}
-.nt{background:rgba(14,165,233,.18);color:var(--a);font-weight:700;font-size:9.5px;padding:1px 5px;border-radius:3px}
-.hero{background:linear-gradient(155deg,#111a2c,#0b101b);border:1px solid var(--l2);border-radius:12px;padding:13px;margin-bottom:10px}
-.ht{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--s)}
-.ch{font-size:9.5px;font-weight:700;letter-spacing:.7px;color:var(--a);background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.28);padding:2px 6px;border-radius:4px}
-.br{display:flex;align-items:baseline;gap:6px;margin:5px 0 11px}.bn{font-size:27px;font-weight:700}
-.b3{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:7px}
-.bp{background:linear-gradient(135deg,var(--b),var(--c));color:#fff;border:0;padding:8px;border-radius:7px;font-weight:600;font-size:12px;text-align:center}
-.bs{background:var(--c2);color:#e2e8f0;border:1px solid var(--l2);padding:8px;border-radius:7px;font-size:12px;text-align:center}
-.g8{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 4px;padding:3px 0 11px;margin-bottom:10px;border-bottom:1px solid var(--l1)}
-.gi{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;color:#cbd5e1;text-align:center}
-.gc{width:37px;height:37px;border-radius:10px;background:var(--c1);border:1px solid var(--l1);display:flex;align-items:center;justify-content:center;color:var(--a)}
-.gc svg,.ib svg,nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-.st{background:linear-gradient(90deg,rgba(37,99,235,.18),rgba(14,165,233,.07));border:1px solid rgba(56,189,248,.28);border-radius:9px;padding:9px 11px;margin-bottom:11px;display:flex;justify-content:space-between;align-items:center}
-.cd{background:var(--c1);border:1px solid var(--l1);border-radius:11px;padding:11px 12px;margin-bottom:10px}
-.ti{font-size:13px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
-.th,.mr{display:grid;grid-template-columns:1.35fr .85fr .75fr;align-items:center}.th{font-size:10.5px;color:var(--s);padding-bottom:6px;border-bottom:1px solid var(--l1)}
-.mr{padding:9px 0;border-bottom:1px solid rgba(27,38,56,.7)}.mr:last-child{border-bottom:0;padding-bottom:0}
-.ci{width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;flex-shrink:0}
-.rw{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(27,38,56,.7)}.rw:last-child{border-bottom:0;padding-bottom:0}.rw:first-child{padding-top:0}
-.mu{font-size:11px;color:var(--s)}.up{color:var(--u)}.dn{color:var(--d)}
-.pu,.pd{padding:4px 0;width:62px;text-align:center;border-radius:5px;font-size:11.5px;font-weight:700;display:inline-block}
-.pu{background:rgba(14,203,129,.14);color:var(--u)}.pd{background:rgba(246,70,93,.14);color:var(--d)}
-.ts{display:flex;gap:6px;overflow-x:auto;margin-bottom:9px;padding-bottom:2px}
-.tb{background:var(--c1);border:1px solid var(--l1);color:var(--s);padding:5px 11px;border-radius:6px;font-size:11.5px;white-space:nowrap}
-.tb.active{background:linear-gradient(135deg,var(--b),var(--c));color:#fff;border-color:transparent;font-weight:600}
-.sp{display:grid;grid-template-columns:1.14fr .86fr;gap:10px}
-.sb2{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--l1);border-radius:6px;padding:2px;margin-bottom:7px}
-.sbtn{border:0;background:none;color:var(--s);padding:5px;border-radius:4px;font-size:11.5px;font-weight:700}.sbtn.buy.active{background:var(--u);color:#fff}.sbtn.sell.active{background:var(--d);color:#fff}
-.inp{width:100%;background:var(--bg);border:1px solid var(--l2);color:#fff;padding:8px 10px;border-radius:6px;font-size:12px;margin-bottom:7px}
-.ps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:7px}.pc{background:var(--bg);border:1px solid var(--l1);color:var(--s);font-size:10px;padding:3px 0;border-radius:4px;text-align:center}
-.bb{width:100%;background:var(--u);color:#fff;border:0;padding:9px;border-radius:6px;font-weight:700;margin-top:5px}.bsl{width:100%;background:var(--d);color:#fff;border:0;padding:9px;border-radius:6px;font-weight:700;margin-top:5px}
-.ob{position:relative;display:flex;justify-content:space-between;font-size:10.5px;padding:2.5px 4px;font-family:monospace;overflow:hidden}
-.obd,.obu{position:absolute;top:0;right:0;bottom:0;pointer-events:none}.obd{background:rgba(246,70,93,.14)}.obu{background:rgba(14,203,129,.14)}
-.se{display:flex;height:4px;border-radius:2px;overflow:hidden;margin-top:7px;background:var(--d)}.se div{background:var(--u);width:68%}
-.tf{display:flex;gap:12px;font-size:10.5px;color:var(--s);margin:9px 0 5px;padding-top:7px;border-top:1px solid var(--l1)}.tf span.active{color:var(--a);font-weight:700}
-canvas{width:100%;height:125px;background:var(--bg);border:1px solid var(--l1);border-radius:6px;display:block}
-.ph{display:flex;align-items:center;gap:12px;padding:6px 0 14px;border-bottom:1px solid var(--l1);margin-bottom:10px}
-.ba{position:relative;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--b),var(--c));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;overflow:hidden;flex-shrink:0}
-.ba img{width:100%;height:100%;object-fit:cover;display:none}
-.vip{background:linear-gradient(135deg,var(--b),var(--a));color:#fff;font-size:10px;font-weight:700;padding:1.5px 7px;border-radius:4px}
-.so{display:flex;align-items:center;gap:9px;padding:2px 0 10px;border-bottom:1px solid var(--l1);margin-bottom:10px}.bk{background:none;border:0;font-size:17px;padding-right:5px}
-nav{position:fixed;bottom:0;left:0;right:0;height:56px;background:rgba(9,13,22,.96);border-top:1px solid var(--l1);display:grid;grid-template-columns:repeat(5,1fr);z-index:50}
-nav button{border:0;background:none;color:#73849e;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}nav button.active{color:var(--a);font-weight:600}
-.mk{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:90;align-items:center;justify-content:center;padding:16px}.mk.show{display:flex}
-.md{background:var(--c1);border:1px solid var(--l2);border-radius:12px;padding:16px;width:100%;max-width:340px}
+:root{--bg:#070d17;--sub:#0a1220;--card:#0e1624;--bd:rgba(255,255,255,.08);--pri:#1d74f5;--grn:#0ecb81;--red:#f6465d;--txt:#f8fafc;--mut:#8492a6}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#03070c;color:var(--txt);display:flex;justify-content:center;min-height:100vh}
+.app{width:100%;max-width:440px;min-height:100vh;background:var(--bg);display:flex;flex-direction:column;position:relative}
+.hd{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(7,13,23,.96);border-bottom:1px solid var(--bd)}
+.logo{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#1d4ed8);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.subbar{position:sticky;top:53px;z-index:25;background:var(--sub);border-bottom:1px solid var(--bd);padding:0 14px;display:flex;gap:18px;overflow-x:auto}
+.stab{position:relative;padding:11px 2px;background:none;border:none;color:var(--mut);font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+.stab.on{color:#fff;font-weight:700}
+.stab.on::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:#3b82f6;border-radius:3px 3px 0 0}
+.seg{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:3px;margin-bottom:12px}
+.sbtn{flex:1;padding:7px 4px;border:none;border-radius:7px;background:none;color:var(--mut);font-size:12px;font-weight:600;cursor:pointer}
+.sbtn.on{background:var(--pri);color:#fff}
+.main{flex:1;padding-bottom:80px}
+.view,.panel{display:none}.view.on,.panel.on{display:block}.panel{padding:14px 16px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:15px;padding:14px;margin-bottom:12px}
+.btn{background:var(--pri);color:#fff;border:none;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer}
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.qitem{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:11px 4px;text-align:center;font-size:12px;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-bottom:1px solid var(--bd);cursor:pointer}
+.row:last-child{border:none}
+.badge{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.up{color:var(--grn);background:rgba(14,203,129,.14);padding:2px 6px;border-radius:5px;font-size:11px;font-weight:700}
+.dn{color:var(--red);background:rgba(246,70,93,.14);padding:2px 6px;border-radius:5px;font-size:11px;font-weight:700}
+.tgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:10px;margin-bottom:12px}
+.ibox{background:var(--card);border:1px solid var(--bd);border-radius:9px;padding:8px 10px;margin-bottom:8px}
+.ibox input{width:100%;background:none;border:none;outline:none;color:#fff;font-size:14px;font-weight:700}
+.drawer{position:fixed;top:53px;bottom:62px;width:100%;max-width:440px;background:var(--bg);z-index:28;display:none;flex-direction:column}
+.drawer.on{display:flex}
+.dbar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--sub);border-bottom:1px solid var(--bd)}
+.back{background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);color:#60a5fa;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+.nav{position:fixed;bottom:0;width:100%;max-width:440px;height:62px;background:rgba(9,15,27,.97);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(5,1fr);z-index:35}
+.nbtn{background:none;border:none;color:var(--mut);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+.nbtn.on{color:#3b82f6;font-weight:700}
+.toast{position:fixed;top:62px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;border:1px solid #3b82f6;padding:7px 15px;border-radius:20px;font-size:12px;z-index:50;display:none}
 </style>
 </head>
 <body>
-<header>
- <div class="av tap" onclick="sub('s-acc')"><span id="tT">A</span><img id="tI" alt=""></div>
- <div class="sb tap" onclick="tab('markets')">Search BTC, ETH, RWA Shares...</div>
- <button class="ib" onclick="sub('s-sup')"><span class="dot"></span><svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></button>
-</header>
-<main>
- <section class="view active" id="v-home">
-  <div class="nb tap" onclick="sub('s-abt')"><span class="nt">LIVE</span><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">APEX DIGITAL Institutional Custody & Fractional RWA Engine</span><span class="mu">›</span></div>
-  <div class="hero">
-   <div class="ht"><span><span data-i="ea">Est. Total Assets</span> · <span class="tap" style="color:var(--a)" onclick="togB()" id="eb">Hide</span></span><span class="ch">APEX DIGITAL</span></div>
-   <div class="br"><div class="bn" id="bv">0.00</div><span class="mu">USDT</span></div>
-   <div class="b3"><button class="bp" onclick="sub('s-dep')" data-i="dp">Deposit</button><button class="bs" onclick="sub('s-wd')" data-i="wd">Withdraw</button><button class="bs" onclick="conv()" data-i="cv">Convert</button></div>
+<div class="app">
+  <div class="toast" id="toast"></div>
+  <div class="hd">
+    <div style="display:flex;align-items:center;gap:9px;cursor:pointer" onclick="goMain('home')">
+      <div class="logo">A</div><strong style="font-size:15px;letter-spacing:.5px">APEX DIGITAL</strong>
+    </div>
+    <button class="back" onclick="openSub('首页 / 安全中心','sec')">🛡️ 安全中心</button>
   </div>
-  <div class="g8">
-   <div class="gi tap" onclick="tab('trade')"><div class="gc"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div><span data-i="sp">Spot</span></div>
-   <div class="gi tap" onclick="tm('futures');tab('trade')"><div class="gc"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div><span data-i="fu">Futures</span></div>
-   <div class="gi tap" onclick="tm('options');tab('trade')"><div class="gc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></div><span>Options</span></div>
-   <div class="gi tap" onclick="tab('rwa')"><div class="gc"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div><span data-i="rw">RWA Shares</span></div>
-   <div class="gi tap" onclick="tm('copy');tab('trade')"><div class="gc"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></div><span>Copy Trade</span></div>
-   <div class="gi tap" onclick="sub('s-fnd')"><div class="gc"><svg viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></div><span data-i="fn">Funds</span></div>
-   <div class="gi tap" onclick="sub('s-chr')"><div class="gc"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><span data-i="ch">APEX Charity</span></div>
-   <div class="gi tap" onclick="sub('s-inv')"><div class="gc"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></div><span data-i="iv">Invite</span></div>
-  </div>
-  <div class="st tap" onclick="tab('rwa')"><div><b style="font-size:12px">Fractional Real-World Assets (RWA)</b><div class="mu">Audited US Treasury & Physical Gold · From 0.01 Share</div></div><span class="ch">0.01 Min ›</span></div>
-  <div class="ti"><span data-i="hm">Live Markets</span><span class="up" style="font-size:10.5px">● Real-Time Feed</span></div>
-  <div class="cd"><div class="th"><span>Pair</span><span style="text-align:right">Last Price</span><span style="text-align:right">24h Chg</span></div><div id="hM"></div></div>
- </section>
- <section class="view" id="v-markets">
-  <input class="inp" id="ms" oninput="rm()" placeholder="Search BTC, ETH, SOL, BNB, TON, SUI...">
-  <div class="ts"><button class="tb active" data-i="cr">Spot Crypto</button><button class="tb" onclick="tab('rwa')" data-i="rw">RWA Shares</button><button class="tb" onclick="sub('s-fnd')" data-i="fn">Funds</button></div>
-  <div class="cd"><div class="th"><span>Market / Vol</span><span style="text-align:right">Price (USDT)</span><span style="text-align:right">24h Chg</span></div><div id="fM"></div></div>
- </section>
- <section class="view" id="v-trade">
-  <div class="ts"><button class="tb active" id="m-spot" onclick="tm('spot')" data-i="sp">Spot</button><button class="tb" id="m-futures" onclick="tm('futures')" data-i="fu">Futures</button><button class="tb" id="m-options" onclick="tm('options')">Options</button><button class="tb" id="m-copy" onclick="tm('copy')">Copy Trade</button><button class="tb" id="m-bots" onclick="tm('bots')">Bots</button><button class="tb" id="m-convert" onclick="tm('convert')" data-i="cv">Convert</button></div>
-  <div id="pB">
-   <div class="ti"><span class="tap" onclick="om('pm')" style="font-size:15px"><b id="cp">BTC/USDT</b> <span style="color:var(--a);font-size:11px">▾</span></span><span class="ch" id="mb">Spot · 0% Maker</span></div>
-   <div class="cd"><div class="sp"><div>
-    <div class="sb2"><button class="sbtn buy active" id="sb" onclick="sd('buy')" data-i="by">Buy</button><button class="sbtn sell" id="ss" onclick="sd('sell')" data-i="sl">Sell</button></div>
-    <select class="inp"><option>Limit Order</option><option>Market Order</option></select>
-    <input class="inp" id="op" value="60,287.48"><input class="inp" id="oa" type="number" placeholder="Total (USDT)">
-    <div class="ps"><div class="pc tap" onclick="oa.value='0.00'">25%</div><div class="pc tap" onclick="oa.value='0.00'">50%</div><div class="pc tap" onclick="oa.value='0.00'">75%</div><div class="pc tap" onclick="oa.value='0.00'">100%</div></div>
-    <div class="mu" style="display:flex;justify-content:space-between"><span>Avail</span><span>0.00 USDT</span></div>
-    <button class="bb" id="eb2" onclick="msg('Order','Please deposit funds and complete Level 1 KYC verification first.')" data-i="by">Buy</button>
-   </div><div><div class="ob mu"><span>Price</span><span>Qty</span></div><div id="oa2"></div><div style="margin:5px 0;padding:3px 0;border-top:1px solid var(--l1);border-bottom:1px solid var(--l1);font-weight:700;font-size:12.5px;color:var(--u)" id="op2">60,287.48</div><div id="ob2"></div><div class="se"><div></div></div><div style="display:flex;justify-content:space-between;font-size:9.5px;margin-top:2px"><span class="up">B 68%</span><span class="dn">S 32%</span></div></div></div>
-   <div class="tf"><span class="tap active" onclick="tf(this)">15m</span><span class="tap" onclick="tf(this)">1H</span><span class="tap" onclick="tf(this)">4H</span><span class="tap" onclick="tf(this)">1D</span></div><canvas id="kc"></canvas></div>
-  </div>
-  <div id="pC" style="display:none" class="cd"><div class="mu" style="margin-bottom:8px">Zero-Slippage Instant Convert</div><select class="inp"><option>USDT</option><option>BTC</option><option>ETH</option><option>SOL</option></select><input class="inp" id="ca" type="number" oninput="co.value=this.value?(this.value/cc.p).toFixed(6):''" placeholder="Amount"><select class="inp"><option>BTC</option><option>ETH</option><option>SOL</option><option>USDT</option></select><input class="inp" id="co" readonly placeholder="Estimated output"><button class="bp" style="width:100%" onclick="msg('Convert','Instant conversion requires available wallet balance.')" data-i="cf">Confirm</button></div>
-  <div id="pE" style="display:none" class="cd"></div>
- </section>
- <section class="view" id="v-rwa"><div class="ti"><span data-i="rw">Fractional Real World Assets</span><span class="ch">Min 0.01 Share</span></div><div class="cd"><div class="rw tap" onclick="orw('US Treasury Yield Vault',100,'Short-Term US Treasury Bills · Audited Custody')"><div><b>US Treasury Yield Vault</b><div class="mu">$100.00 / Share · Min 0.01 ($1.00)</div></div><span class="pu">0.01 Min</span></div><div class="rw tap" onclick="orw('SG Grade-A Commercial Property',500,'Prime Singapore Commercial Real Estate SPV')"><div><b>SG Grade-A Commercial Property</b><div class="mu">$500.00 / Share · Min 0.01 ($5.00)</div></div><span class="pu">0.01 Min</span></div><div class="rw tap" onclick="orw('Allocated Physical Gold Reserve',250,'100% Allocated Physical Bullion · Monthly Audit')"><div><b>Allocated Physical Gold Reserve</b><div class="mu">$250.00 / Share · Min 0.01 ($2.50)</div></div><span class="pu">0.01 Min</span></div></div></section>
- <section class="view" id="s-rwa"><div class="so"><button class="bk" onclick="tab('rwa')">←</button><b id="rt">Fractional RWA</b></div><div class="cd"><div class="mu" id="rd" style="margin-bottom:8px"></div><div class="rw"><span class="mu">Unit Share NAV</span><b id="rn">$100.00</b></div><div class="rw"><span class="mu">Minimum Fraction</span><b>0.01 Share</b></div></div><div class="cd"><label class="mu">Purchase Amount (USDT)</label><input class="inp" id="ru" type="number" oninput="ro.innerText=((parseFloat(this.value)||0)/nav).toFixed(4)+' Shares'" placeholder="Min 1.00 USDT"><div class="rw"><span class="mu">Estimated Shares</span><b style="color:var(--a)" id="ro">0.0000 Shares</b></div><button class="bp" style="width:100%;margin-top:8px" onclick="msg('RWA','Complete Level 1 KYC verification first.')">Subscribe Fractional Shares</button></div></section>
- <section class="view" id="s-acc">
-  <div class="so"><button class="bk" onclick="tab(ct)">←</button><b data-i="ac">Account Center</b></div>
-  <div class="ph">
-   <div class="ba tap" onclick="af.click()"><span id="bT">A</span><img id="bI" alt=""><input type="file" id="af" accept="image/*" style="display:none" onchange="sav(event)"></div>
-   <div><div style="display:flex;align-items:center;gap:7px"><b style="font-size:16px" class="tap" id="ntx" onclick="om('nm')">APEX Member</b><span class="vip">VIP 1</span></div><div class="mu" style="margin-top:3px">UID: 8094216 · <span class="up">Verified Active</span></div></div>
-  </div>
-  <div class="cd">
-   <div class="rw tap" onclick="sub('s-kyc')"><span data-i="mk">Identity Verification (KYC)</span><span class="mu" id="kb">Level 1 ›</span></div>
-   <div class="rw tap" onclick="sub('s-sec')"><span data-i="ms">Security</span><span class="mu">›</span></div>
-   <div class="rw tap" onclick="sub('s-inv')"><span data-i="mi">Invite Friends</span><span class="mu">›</span></div>
-   <div class="rw tap" onclick="sub('s-set')"><span data-i="mt">Settings</span><span class="mu" id="lb">English ›</span></div>
-   <div class="rw tap" onclick="sub('s-abt')"><span data-i="ma">About Us & Compliance</span><span class="mu">›</span></div>
-  </div>
- </section>
- <section class="view" id="s-kyc">
-  <div class="so"><button class="bk" onclick="sub('s-acc')">←</button><b data-i="mk">Identity Verification</b></div>
-  <div class="cd">
-   <div style="display:flex;justify-content:space-between;margin-bottom:9px"><b>Level 1 Standard</b><span class="mu" id="ks">Not Submitted</span></div>
-   <select class="inp"><option>Singapore</option><option>Malaysia</option><option>China</option><option>Hong Kong</option><option>Taiwan</option><option>United States</option><option>United Kingdom</option><option>Japan</option><option>South Korea</option><option>Australia</option><option>Canada</option><option>Germany</option><option>France</option><option>United Arab Emirates</option></select>
-   <select class="inp"><option>Passport</option><option>National ID Card</option><option>Driver's License</option></select>
-   <input class="inp" id="kn" placeholder="Full Legal Name"><input class="inp" placeholder="Document Number">
-   <div class="inp tap" style="text-align:center;border-style:dashed;color:var(--s)" onclick="ki.click()" id="kl">Tap to Upload Document Photo</div>
-   <input type="file" id="ki" accept="image/*" style="display:none" onchange="kl.innerText='Document Photo Attached ✓'">
-   <button class="bp" style="width:100%" onclick="if(!kn.value.trim())return msg('KYC','Enter full legal name.');ks.innerText=kb.innerText='Under Review';msg('KYC','Submitted successfully.')">Submit for Verification</button>
-  </div>
- </section>
- <section class="view" id="s-sec"><div class="so"><button class="bk" onclick="sub('s-acc')">←</button><b data-i="ms">Security</b></div><div class="cd"><div class="rw tap" onclick="msg('Login Password','Update account login credentials.')"><span>Login Password</span><span class="mu">Modify ›</span></div><div class="rw tap" onclick="msg('Fund Password','Set 6-digit password for withdrawals & RWA.')"><span>Fund Password</span><span class="mu">Set ›</span></div><div class="rw"><span>Device Management</span><span class="mu">1 Active</span></div></div></section>
- <section class="view" id="s-inv"><div class="so"><button class="bk" onclick="sub('s-acc')">←</button><b data-i="mi">Invite Friends</b></div><div class="cd"><div class="mu">Referral Code</div><input class="inp" readonly value="APEX8094"><button class="bp" style="width:100%" onclick="msg('Copied','Referral link copied.')">Copy Referral Link</button><div class="ti" style="margin-top:14px">Invitation Records</div><div class="mu">No invitation records yet.</div></div></section>
- <section class="view" id="s-set">
-  <div class="so"><button class="bk" onclick="sub('s-acc')">←</button><b data-i="mt">Settings</b></div>
-  <div class="cd">
-   <div class="rw tap" onclick="sl('en','English')"><span>English</span><span class="up" id="k-en">✓</span></div>
-   <div class="rw tap" onclick="sl('zh','简体中文')"><span>简体中文</span><span class="up" id="k-zh"></span></div>
-   <div class="rw tap" onclick="sl('tw','繁體中文')"><span>繁體中文</span><span class="up" id="k-tw"></span></div>
-   <div class="rw tap" onclick="sl('ja','日本語')"><span>日本語</span><span class="up" id="k-ja"></span></div>
-   <div class="rw tap" onclick="sl('ko','한국어')"><span>한국어</span><span class="up" id="k-ko"></span></div>
-   <div class="rw tap" onclick="sl('es','Español')"><span>Español</span><span class="up" id="k-es"></span></div>
-   <div class="rw tap" onclick="sl('pt','Português')"><span>Português</span><span class="up" id="k-pt"></span></div>
-   <div class="rw tap" onclick="sl('fr','Français')"><span>Français</span><span class="up" id="k-fr"></span></div>
-   <div class="rw tap" onclick="sl('de','Deutsch')"><span>Deutsch</span><span class="up" id="k-de"></span></div>
-   <div class="rw tap" onclick="sl('ru','Русский')"><span>Русский</span><span class="up" id="k-ru"></span></div>
-   <div class="rw tap" onclick="sl('ar','العربية')"><span>العربية</span><span class="up" id="k-ar"></span></div>
-  </div>
- </section>
-<nav>
- <button class="active" data-t="home" onclick="tab('home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span data-i="nh">Home</span></button>
- <button data-t="markets" onclick="tab('markets')"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span data-i="nm">Markets</span></button>
- <button data-t="trade" onclick="tab('trade')"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span data-i="nt">Trade</span></button>
- <button data-t="rwa" onclick="tab('rwa')"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>RWA</span></button>
- <button data-t="assets" onclick="tab('assets')"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span data-i="na">Assets</span></button>
-</nav>
-<div class="mk" id="pm" onclick="cm('pm')"><div class="md" onclick="event.stopPropagation()"><div class="ti">Select Pair</div><div id="mp"></div></div></div>
-<div class="mk" id="nm" onclick="cm('nm')"><div class="md" onclick="event.stopPropagation()"><div class="ti">Edit Nickname</div><input class="inp" id="ni" maxlength="20"><button class="bp" style="width:100%" onclick="if(ni.value.trim())ntx.innerText=ni.value.trim();cm('nm')">Confirm</button></div></div>
-<div class="mk" id="mm" onclick="cm('mm')"><div class="md" onclick="event.stopPropagation()"><div class="ti" id="mt" style="color:var(--a)">Notice</div><p class="mu" id="mb2" style="margin-bottom:12px"></p><button class="bp" style="width:100%" onclick="cm('mm')">OK</button></div></div>
-<script>
-const cs=[{s:'BTC',c:'#f7931a',p:60287.48,g:1.92,v:'24.8K'},{s:'ETH',c:'#627eea',p:3184.20,g:2.45,v:'182K'},{s:'SOL',c:'#14f195',p:188.65,g:-0.64,v:'2.1M'},{s:'BNB',c:'#f3ba2f',p:592.10,g:.88,v:'94K'},{s:'TON',c:'#0098ea',p:5.42,g:4.18,v:'18.4M'},{s:'SUI',c:'#4da2ff',p:1.94,g:5.12,v:'62.0M'}];
-const dc={en:{nh:'Home',nm:'Markets',nt:'Trade',na:'Assets',ea:'Est. Total Assets',dp:'Deposit',wd:'Withdraw',cv:'Convert',sp:'Spot',fu:'Futures',rw:'RWA Shares',fn:'Funds',ch:'APEX Charity',iv:'Invite',hm:'Live Markets',cr:'Spot Crypto',by:'Buy',sl:'Sell',cf:'Confirm',ac:'Account Center',mk:'Identity Verification (KYC)',ms:'Security',mi:'Invite Friends',mt:'Settings',ma:'About Us & Compliance'},zh:{nh:'首页',nm:'行情',nt:'交易',na:'资产',ea:'总资产估值',dp:'充币',wd:'提币',cv:'闪兑',sp:'现货',futures:'合约',fu:'合约',rw:'RWA碎股',fn:'基金',ch:'APEX公益',iv:'邀请',hm:'实时行情',cr:'现货加密',by:'买入',sl:'卖出',cf:'确认',ac:'个人中心',mk:'身份认证 (KYC)',ms:'账户安全',mi:'邀请好友',mt:'设置',ma:'关于我们与合规声明'},tw:{nh:'首頁',nm:'行情',nt:'交易',na:'資產',ea:'總資產估值',dp:'充幣',wd:'提幣',cv:'閃兌',sp:'現貨',fu:'合約',rw:'RWA碎股',fn:'基金',ch:'APEX公益',iv:'邀請',hm:'即時行情',cr:'現貨加密',by:'買入',sl:'賣出',cf:'確認',ac:'個人中心',mk:'身份認證 (KYC)',ms:'帳戶安全',mi:'邀請好友',mt:'設定',ma:'關於我們與合規聲明'}};
-let ct='home',cc=cs[0],hb=false,nav=100;
-function $(i){return document.getElementById(i)}
-function fmt(p){return p>=100?p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):p.toFixed(2)}
-function rm(){const q=($('ms')?$('ms').value:'').toUpperCase();const rh=(c,i)=>'<div class="mr tap" onclick="pk('+i+')"><div style="display:flex;align-items:center;gap:8px"><div class="ci" style="background:'+c.c+'">'+c.s[0]+'</div><div><b>'+c.s+'<span class="mu">/USDT</span></b><div class="muted">'+c.v+'</div></div></div><div style="text-align:right"><b>'+fmt(c.p)+'</b></div><div style="text-align:right"><span class="'+(c.g>=0?'pu':'pd')+'">'+(c.g>=0?'+':'')+c.g.toFixed(2)+'%</span></div></div>';if($('hM'))$('hM').innerHTML=cs.slice(0,4).map(rh).join('');if($('fM'))$('fM').innerHTML=cs.map((c,i)=>c.s.indexOf(q)>-1?rh(c,i):'').join('');if($('mp'))$('mp').innerHTML=cs.map((c,i)=>'<div class="rw tap" onclick="pk('+i+');cm(\'pm\')"><b>'+c.s+'/USDT</b><span class="'+(c.g>=0?'up':'dn')+'">'+fmt(c.p)+'</span></div>').join('');}
-function rob(){const p=cc.p,s=p*.00015;let a='',b='';for(let i=4;i>=1;i--)a+='<div class="ob"><div class="obd" style="width:'+(15+i*16)+'%"></div><span class="dn">'+fmt(p+s*i)+'</span><span>'+(.03*i).toFixed(3)+'</span></div>';for(let i=1;i<=4;i++)b+='<div class="ob"><div class="obu" style="width:'+(15+i*15)+'%"></div><span class="up">'+fmt(p-s*i)+'</span><span>'+(.04*i).toFixed(3)+'</span></div>';if($('oa2'))$('oa2').innerHTML=a;if($('ob2'))$('ob2').innerHTML=b;if($('op2'))$('op2').innerText=fmt(p);if($('op'))$('op').value=fmt(p);}
-async function syn(){try{const r=await fetch('https://binance.com(JSON.stringify(cs.map(c=>c.s+'USDT'))));const d=await r.json();d.forEach(t=>{const c=cs.find(x=>x.s+'USDT'===t.symbol);if(c){c.p=parseFloat(t.lastPrice);c.chg=c.g=parseFloat(t.priceChangePercent);}});rm();rob();}catch(e){}}
-function togB(){hb=!hb;if($('bv'))$('bv').innerText=hb?'••••••':'0.00';if($('eb'))$('eb').innerText=hb?'Show':'Hide';}
-function tab(t){ct=t;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));if($('v-'+t))$('v-'+t).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.getAttribute('data-t')===t));if(t==='trade')dk();}
-function sub(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));if($(id))$(id).classList.add('active');}
-function pk(i){cc=cs[i];if($('cp'))$('cp').innerText=cc.s+'/USDT';rob();tab('trade');tm('spot');}
-function tm(m){['spot','futures','options','copy','bots','convert'].forEach(k=>{if($('m-'+k))$('m-'+k).classList.remove('active');});if($('m-'+m))$('m-'+m).classList.add('active');if($('pB'))$('pB').style.display=(m==='spot'||m==='futures')?'block':'none';if($('pC'))$('pC').style.display=m==='convert'?'block':'none';if($('pE'))$('pE').style.display=(m==='options'||m==='copy'||m==='bots')?'block':'none';if(m==='spot'||m==='futures'){if($('mb'))$('mb').innerText=m==='futures'?'20x Isolated · Perpetual':'Spot · 0% Maker';dk();}if(m==='options'&&$('pE'))$('pE').innerHTML='<div class="ti"><span>Short-Term Options</span><span class="ch">1m / 5m / 15m</span></div><div class="b3"><button class="bp" onclick="msg(\'Options\',\'Complete Level 1 KYC & Deposit first.\')">Call (Higher)</button><button class="bs" onclick="msg(\'Options\',\'Complete Level 1 KYC & Deposit first.\')">Put (Lower)</button></div>';if(m==='copy'&&$('pE'))$('pE').innerHTML='<div class="ti"><span>Top Lead Traders</span><span class="up">Verified PnL</span></div><div class="rw"><div><b>ApexQuant Alpha</b><div class="mu">Win Rate 78.4% · 30D ROI +142%</div></div><button class="bp" style="padding:5px 10px" onclick="msg(\'Copy Trade\',\'Deposit USDT to follow lead traders.\')">Copy</button></div>';if(m==='bots'&&$('pE'))$('pE').innerHTML='<div class="ti"><span>Automated Grid Bots</span><span class="ch">24/7 Execution</span></div><div class="rw"><div><b>Spot Neutral Grid</b><div class="mu">Automated range execution</div></div><button class="bp" style="padding:5px 10px" onclick="msg(\'Grid Bot\',\'Minimum 50 USDT required.\')">Create</button></div>';}
-function conv(){tab('trade');tm('convert');}
-function sd(s){if($('sb'))$('sb').classList.toggle('active',s==='buy');if($('ss'))$('ss').classList.toggle('active',s==='sell');if($('eb2')){$('eb2').className=s==='buy'?'bb':'bsl';$('eb2').innerText=s==='buy'?'Buy':'Sell';}}
-function tf(el){document.querySelectorAll('.tf span').forEach(s=>s.classList.remove('active'));el.classList.add('active');dk();}
-function orw(t,n,d){nav=n;if($('rt'))$('rt').innerText=t;if($('rd'))$('rd').innerText=d;if($('rn'))$('rn').innerText='$'+n.toFixed(2);if($('ru'))$('ru').value='';if($('ro'))$('ro').innerText='0.0000 Shares';sub('s-rwa');}
-function sav(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=v=>{if($('tI')){$('tI').src=v.target.result;$('tI').style.display='block';}if($('bI')){$('bI').src=v.target.result;$('bI').style.display='block';}if($('tT'))$('tT').style.display='none';if($('bT'))$('bT').style.display='none';};r.readAsDataURL(f);}
-function sl(c,l){if($('lb'))$('lb').innerText=l+' ›';['en','zh','tw','ja','ko','es','pt','fr','de','ru','ar'].forEach(k=>{if($('k-'+k))$('k-'+k).innerText=k===c?'✓':'';});const p=dc[c]||dc.en;document.querySelectorAll('[data-i]').forEach(e=>{const k=e.getAttribute('data-i');if(p[k])e.innerText=p[k];});}
-function om(id){if($(id))$(id).classList.add('show');}
-function cm(id){if($(id))$(id).classList.remove('show');}
-function msg(t,b){if($('mt'))$('mt').innerText=t;if($('mb2'))$('mb2').innerText=b;om('mm');}
-function dk(){const c=$('kc');if(!c)return;const x=c.getContext('2d');c.width=c.offsetWidth||310;c.height=125;x.clearRect(0,0,c.width,c.height);let y=64;for(let i=8;i<c.width-10;i+=12){const o=y,cl=o+(Math.random()-.48)*18,u=cl<o;x.strokeStyle=x.fillStyle=u?'#0ecb81':'#f6465d';x.beginPath();x.moveTo(i+2.5,Math.min(o,cl)-5);x.lineTo(i+2.5,Math.max(o,cl)+5);x.stroke();x.fillRect(i,Math.min(o,cl),5,Math.max(2.5,Math.abs(cl-o)));y=Math.max(18,Math.min(106,cl));}}
-rm();rob();syn();setInterval(syn,5000);
-</script>
-</body>
-</html>
 
+  <div class="main">
+    <!-- 1. HOME -->
+    <div id="v-home" class="view on">
+      <div class="subbar">
+        <button class="stab on" onclick="goPanel('home','ov',this)">总览 Overview</button>
+        <button class="stab" onclick="goPanel('home','no',this)">系统公告</button>
+        <button class="stab" onclick="goPanel('home','vp',this)">VIP 福利</button>
+      </div>
+      <div id="home-ov" class="panel on">
+        <div class="card" style="background:linear-gradient(135deg,#102240,#0b1322);border-color:rgba(59,130,246,.3)">
+          <div style="font-size:11px;color:#60a5fa;font-weight:700;margin-bottom:5px">INSTITUTIONAL EXCHANGE</div>
+          <div style="font-size:17px;font-weight:800;margin-bottom:6px">全球数字资产与 RWA 机构交易平台</div>
+          <div style="font-size:12px;color:var(--mut);margin-bottom:12px">多级风控架构 · 毫秒级撮合引擎</div>
+          <button class="btn" onclick="goMain('trade')">立即进入交易 →</button>
+        </div>
+        <div class="qgrid">
+          <div class="qitem" onclick="openSub('首页 / 快速充币','dep')"><b>↓</b><br>充币</div>
+          <div class="qitem" onclick="openSub('首页 / 资金提现','wd')"><b>↑</b><br>提现</div>
+          <div class="qitem" onclick="openSub('首页 / 零费率闪兑','conv')"><b>⇅</b><br>闪兑</div>
+          <div class="qitem" onclick="openSub('首页 / 资金账单','his')"><b>📄</b><br>账单</div>
+        </div>
+        <div style="font-weight:700;font-size:14.5px;margin-bottom:8px">热门行情</div>
+        <div class="card" style="padding:2px 12px" id="hot-list"></div>
+      </div>
+      <div id="home-no" class="panel">
+        <div class="card"><b>APEX 正式上线美国国债 RWA 收益池</b><p style="font-size:12px;color:var(--mut);margin-top:6px">支持 USDT 一键申购 USTB 份额，年化 5.28% 每日派息。</p></div>
+        <div class="card"><b>BTC/USDT 与 ETH/USDT 挂单 0 手续费</b><p style="font-size:12px;color:var(--mut);margin-top:6px">VIP 1 及以上等级账户享受 Maker 零费率权益。</p></div>
+      </div>
+      <div id="home-vp" class="panel">
+        <div class="card"><b>VIP 1 专属 50 USDT 返佣礼券</b><p style="font-size:12px;color:var(--mut);margin:6px 0 12px">累计完成 500 USDT 交易即可领取。</p><button class="btn" onclick="msg('已领取 50 USDT 抵扣券')">立即领取</button></div>
+      </div>
+    </div>
+
+    <!-- 2. MARKETS -->
+    <div id="v-markets" class="view">
+      <div class="subbar">
+        <button class="stab on" onclick="setCat('SPOT',this)">现货 Spot</button>
+        <button class="stab" onclick="setCat('FUT',this)">永续合约</button>
+        <button class="stab" onclick="setCat('RWA',this)">RWA 实物</button>
+        <button class="stab" onclick="setCat('FAV',this)">自选</button>
+      </div>
+      <div class="panel on">
+        <div class="ibox"><input id="q" placeholder="搜索交易对 (BTC, ETH, PAXG)..." oninput="renderM()"/></div>
+        <div class="seg">
+          <button class="sbtn on" onclick="setSort('ALL',this)">全部交易对</button>
+          <button class="sbtn" onclick="setSort('UP',this)">24h 涨幅榜</button>
+        </div>
+        <div class="card" style="padding:2px 12px" id="m-list"></div>
+      </div>
+    </div>
+
+    <!-- 3. TRADE -->
+    <div id="v-trade" class="view">
+      <div class="subbar">
+        <button class="stab on" onclick="setTMode('现货交易 Spot',this)">现货交易</button>
+        <button class="stab" onclick="setTMode('杠杆 10x Margin',this)">杠杆 10x</button>
+        <button class="stab" onclick="setTMode('智能网格 Grid',this)">网格策略</button>
+      </div>
+      <div class="panel on">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div style="display:flex;align-items:center;gap:9px;cursor:pointer" onclick="goMain('markets')">
+            <div class="badge" id="tb" style="background:#f59e0b">B</div>
+            <div><strong id="tp">BTC / USDT ▼</strong><div style="font-size:11px;color:#3b82f6" id="tm">现货交易 Spot</div></div>
+          </div>
+          <div style="text-align:right"><strong style="font-size:19px" id="tpr">60,287.48</strong><div style="font-size:11.5px;color:var(--grn)" id="tpct">+1.92%</div></div>
+        </div>
+        <div class="card" style="padding:9px"><svg id="svg" width="100%" height="105" viewBox="0 0 360 105"></svg></div>
+        <div class="tgrid">
+          <div>
+            <div class="seg">
+              <button class="sbtn on" id="sb" style="background:var(--grn);color:#03150e" onclick="setSide('buy')">买入 Buy</button>
+              <button class="sbtn" id="ss" onclick="setSide('sell')">卖出 Sell</button>
+            </div>
+            <div class="ibox"><div style="font-size:10.5px;color:var(--mut)">价格 (USDT)</div><input type="number" id="ip" value="60287.48"/></div>
+            <div class="ibox"><div style="font-size:10.5px;color:var(--mut)">数量 (<span id="is">BTC</span>)</div><input type="number" id="ia" placeholder="0.00"/></div>
+            <div style="font-size:11px;color:var(--mut);margin-bottom:8px">可用: <b style="color:#fff" id="av">10,000.00 USDT</b></div>
+            <button class="btn" id="subbtn" style="width:100%;background:var(--grn);color:#03150e" onclick="order()">买入 BTC</button>
+          </div>
+          <div class="card" style="padding:8px;margin:0;display:flex;flex-direction:column;justify-content:space-between">
+            <div style="font-size:11px;text-align:center;color:#cbd5e1">买卖盘口</div>
