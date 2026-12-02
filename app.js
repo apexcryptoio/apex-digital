@@ -524,4 +524,9 @@ const rwaFund = document.getElementById('rwa-fund');
 if (rwaFund) rwaFund.innerHTML = <div class="card" style="border-color:rgba(56,189,248,0.35)"><div style="display:flex;justify-content:space-between"><b>APEX U.S. Treasury Yield Fund</b><span class="chg-pill up" style="min-width:auto;padding:2px 7px">5.80% APY</span></div><p style="font-size:11.5px;color:var(--text-2);margin:6px 0">100% backed by short-term U.S. T-Bills · Daily USDT payout.</p><button class="btn-primary" style="width:100%" onclick="openSub('APEX U.S. Treasury Fund','fund')">Subscribe Fund</button></div><div class="card" style="border-color:rgba(16,185,129,0.35)"><div style="display:flex;justify-content:space-between"><b>AI & Semiconductor Alpha Fund</b><span class="chg-pill up" style="min-width:auto;padding:2px 7px">+24.6% 30D</span></div><p style="font-size:11.5px;color:var(--text-2);margin:6px 0">Algorithmic basket of NVDAx, MSFTx, AAPLx & AI tokens.</p><button class="btn-primary" style="width:100%" onclick="openSub('AI & Semiconductor Fund','fund')">Subscribe Fund</button></div>;
 if (ST.logged) document.getElementById('auth-gate').classList.add('hide');
 renderM(); sync(); showOrd('open'); ob(); drawKline(); liveTick(); setInterval(liveTick, 4000);
+// ================= 兼容映射：打通 index.html 所有新旧按钮名称 =================
+const renderWeb3App = launchStandaloneWeb3;
+const switchAssetsMode = m => m === 'web3' ? launchStandaloneWeb3() : exitStandaloneWeb3();
+const openW3Action = act => { launchStandaloneWeb3(); renderW3Standalone(act); };
+
  
