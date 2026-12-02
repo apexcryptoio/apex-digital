@@ -1,5 +1,5 @@
 const SUPABASE_URL = 'https://supabase.co';
-const SUPABASE_KEY = 'YOUR_ANON_KEY';
+const SUPABASE_KEY = 'sb_publishable_tnoutlKGxPdnjH4RDZICJA_ayKHZqFs';
 
 const I18N = {
   en: { auth_title:'Institutional Digital Asset & RWA Portal', auth_sub:'U.S. FinCEN MSB Registered · Multi-Chain Custody', sign_in:'Sign In', register:'Create Account', reset_pw:'Reset Password', email_lbl:'Email / Account', pw_lbl:'Password', forgot_q:'Forgot?', code_lbl:'Email Code', send_code:'Send Code', new_pw:'New Password', confirm_reset:'Confirm Reset Password', mode_ex:'Exchange', mode_w3:'Web3 Wallet', ov:'Overview', no:'News & Whale', vp:'Rewards & VIP', est_tot:'Est. Total Value (USD)', dep:'Deposit', wd:'Withdraw', conv:'Convert', bots:'Bots', hot:'Hot Markets', view_all:'All 100 Pairs ›', tab_spot:'Spot', tab_fut:'Perpetual', tab_fav:'Favorites', buy:'Buy', sell:'Sell', avail:'Avail', nh:'Home', nm:'Markets', nt:'Trade', nr:'Wealth & AI', np:'Assets', pick_img:'Choose Photo from Album', save_btn:'Save Changes' },
@@ -64,7 +64,7 @@ const NET_MAP = {
   SUI: [{net:'Sui Mainnet',addr:'0x94a87e3b71c7656ec7ab88b098defb751b7401b5',fee:'0.05 SUI'}]
 };
 const W3_NETS = { 'Ethereum (ERC20)':'0x94A87E3B71C7656EC7AB88B098DEFB751B', 'TRON (TRC20)':'TX9k8mP2vL7nQ4wR9sB3xJ6yH5cD8fG2aE', 'Solana (SPL)':'9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin', 'BNB Chain (BEP20)':'0x94A87E3B71C7656EC7AB88B098DEFB751B', 'TON Mainnet':'UQBx8mP2vL7nQ4wR9sB3xJ6yH5cD8fG2aE99' };
-let ST = JSON.parse(localStorage.getItem('APEX_CLEAN_V1') || 'null') || {
+let ST = JSON.parse(localStorage.getItem('APEX_CLEAN_V2') || 'null') || {
   logged: false, email: 'alex.trader@apexdigital.us', name: 'Alex Trader', avatar: '',
   kyc: 'Unverified', twofa: false, usdt: 10000, btc: 0, earn: 0, bots: 0, copy: 0, launch: 0, ords: [], pendingTx: [],
   tx: [{ t: 'Deposit · USDT (TRC20)', a: '+10,000.00 USDT', tm: '2026-12-03 00:00' }],
@@ -73,7 +73,12 @@ let ST = JSON.parse(localStorage.getItem('APEX_CLEAN_V1') || 'null') || {
 let cur = COINS[0], cat = 'SPOT', srt = 'ALL', side = 'buy', hideBal = false, curTF = 1, showBoll = false, lastCandles = [];
 
 function t(k) { const d = I18N[document.getElementById('langSel').value] || I18N.en; return d[k] || I18N.en[k] || k; }
-function save() { localStorage.setItem('APEX_CLEAN_V1', JSON.stringify(ST)); if (SUPABASE_KEY && SUPABASE_KEY !== 'YOUR_ANON_KEY') { fetch(`${SUPABASE_URL}/rest/v1/users_profile`, { method: 'POST', headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' }, body: JSON.stringify({ email: ST.email, nickname: ST.name, usdt: ST.usdt, btc: ST.btc, earn: ST.earn + ST.copy + ST.launch, bots: ST.bots, updated_at: new Date().toISOString() }) }).catch(()=>{}); } }
+function save() {
+  localStorage.setItem('APEX_CLEAN_V2', JSON.stringify(ST));
+  if (SUPABASE_KEY && SUPABASE_KEY.startsWith('sb_publishable')) {
+    fetch(`${SUPABASE_URL}/rest/v1/users_profile`, { method: 'POST', headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' }, body: JSON.stringify({ email: ST.email, nickname: ST.name, usdt: ST.usdt, btc: ST.btc, earn: ST.earn + ST.copy + ST.launch, bots: ST.bots, updated_at: new Date().toISOString() }) }).catch(()=>{});
+  }
+}
 function setLang(l) { document.getElementById('langSel').value = l; document.getElementById('authLangSel').value = l; document.querySelectorAll('[data-k]').forEach(el => { el.innerText = t(el.dataset.k); }); updBtn(); }
 function switchAuthTab(tb) { ['login','reg','reset'].forEach(k => { document.getElementById('atab-'+k).classList.toggle('on', k===tb); document.getElementById('auth-form-'+k).style.display = k===tb?'block':'none'; }); }
 function sendCode(id) { document.getElementById(id).value = '849201'; msg('Verification Code Sent: 849201'); }
@@ -127,22 +132,3 @@ function openW3Action(act) {
     b.innerHTML = `<div class="card"><div style="font-size:11.5px;color:var(--amber);margin-bottom:8px">⚠️ Never share your 12-word recovery phrase with anyone.</div><div class="ibox"><div class="ibox-lbl"><span>12-Word BIP-39 Recovery Phrase</span><span style="color:var(--accent);cursor:pointer" onclick="ST.w3.reveal=!ST.w3.reveal;document.getElementById('seed-txt').innerText=ST.w3.reveal?ST.w3.seed:'•••• •••• •••• •••• •••• •••• •••• •••• •••• •••• •••• ••••'">Reveal / Hide</span></div><div id="seed-txt" style="font-size:13px;font-weight:700;line-height:1.6;margin-top:4px">•••• •••• •••• •••• •••• •••• •••• •••• •••• •••• •••• ••••</div></div><button class="btn-primary" style="width:100%;margin-bottom:8px" onclick="copyTxt(ST.w3.seed)">Copy 12-Word Phrase</button><button class="card" style="width:100%;padding:10px;text-align:center;font-weight:700;cursor:pointer" onclick="renderWeb3App()">‹ Back to Web3 Wallet</button></div>`;
   } else if (act === 'swap') {
     document.getElementById('dtitle').innerText = 'Web3 On-Chain DEX Swap';
-// 用户中心与子页面渲染逻辑
-function openUserCenter() {
-  document.getElementById('dtitle').innerText = 'User Center';
-  const av = ST.avatar ? `<img src="${ST.avatar}" style="width:100%;height:100%;object-fit:cover"/>` : ST.name[0].toUpperCase();
-  const kycB = ST.kyc === 'Verified' ? '<span class="chg-pill up" style="min-width:auto;padding:2px 6px;font-size:10px">KYC Verified</span>' : '<span class="chg-pill dn" style="min-width:auto;padding:2px 6px;font-size:10px">Unverified</span>';
-  document.getElementById('dbody').innerHTML = `
-    <!-- 用户信息卡片与各项功能入口 -->
-  `;
-  document.getElementById('drw').classList.add('on');
-}
-
-// 市场行情渲染、交易下单及实时行情更新（支持 Binance、OKX、CoinGecko API）
-function renderM() {
-  // 渲染行情列表与自选、RWA板块
-}
-
-async function liveTick() {
-  // 轮询获取最新价格与24小时涨跌幅
-}
