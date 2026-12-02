@@ -1,206 +1,512 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
-<title>APEX DIGITAL</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<title>APEX DIGITAL | Institutional Exchange & Web3 Wallet</title>
 <style>
-:root{--bg:#070d17;--sub:#0a1220;--card:#0e1624;--bd:rgba(255,255,255,.08);--pri:#1d74f5;--grn:#0ecb81;--red:#f6465d;--txt:#f8fafc;--mut:#8492a6}
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-body{background:#03070c;color:var(--txt);display:flex;justify-content:center;min-height:100vh}
-.app{width:100%;max-width:440px;min-height:100vh;background:var(--bg);display:flex;flex-direction:column;position:relative}
-.hd{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(7,13,23,.96);border-bottom:1px solid var(--bd)}
-.logo{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#1d4ed8);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
-.subbar{position:sticky;top:53px;z-index:25;background:var(--sub);border-bottom:1px solid var(--bd);padding:0 14px;display:flex;gap:18px;overflow-x:auto}
-.stab{position:relative;padding:11px 2px;background:none;border:none;color:var(--mut);font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer}
-.stab.on{color:#fff;font-weight:700}
-.stab.on::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:#3b82f6;border-radius:3px 3px 0 0}
-.seg{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:3px;margin-bottom:12px}
-.sbtn{flex:1;padding:7px 4px;border:none;border-radius:7px;background:none;color:var(--mut);font-size:12px;font-weight:600;cursor:pointer}
-.sbtn.on{background:var(--pri);color:#fff}
-.main{flex:1;padding-bottom:80px}
-.view,.panel{display:none}.view.on,.panel.on{display:block}.panel{padding:14px 16px 0}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:15px;padding:14px;margin-bottom:12px}
-.btn{background:var(--pri);color:#fff;border:none;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer}
-.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
-.qitem{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:11px 4px;text-align:center;font-size:12px;cursor:pointer}
-.row{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-bottom:1px solid var(--bd);cursor:pointer}
-.row:last-child{border:none}
-.badge{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
-.up{color:var(--grn);background:rgba(14,203,129,.14);padding:2px 6px;border-radius:5px;font-size:11px;font-weight:700}
-.dn{color:var(--red);background:rgba(246,70,93,.14);padding:2px 6px;border-radius:5px;font-size:11px;font-weight:700}
-.tgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:10px;margin-bottom:12px}
-.ibox{background:var(--card);border:1px solid var(--bd);border-radius:9px;padding:8px 10px;margin-bottom:8px}
-.ibox input{width:100%;background:none;border:none;outline:none;color:#fff;font-size:14px;font-weight:700}
-.drawer{position:fixed;top:53px;bottom:62px;width:100%;max-width:440px;background:var(--bg);z-index:28;display:none;flex-direction:column}
-.drawer.on{display:flex}
-.dbar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--sub);border-bottom:1px solid var(--bd)}
-.back{background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);color:#60a5fa;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
-.nav{position:fixed;bottom:0;width:100%;max-width:440px;height:62px;background:rgba(9,15,27,.97);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(5,1fr);z-index:35}
-.nbtn{background:none;border:none;color:var(--mut);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
-.nbtn.on{color:#3b82f6;font-weight:700}
-.toast{position:fixed;top:62px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;border:1px solid #3b82f6;padding:7px 15px;border-radius:20px;font-size:12px;z-index:50;display:none}
+  :root {
+    --bg-base: #050a14;
+    --bg-nav: #091122;
+    --bg-card: #0e172a;
+    --bg-elev: #15213b;
+    --border: rgba(56, 189, 248, 0.12);
+    --brand: #2563eb;
+    --accent: #38bdf8;
+    --brand-soft: rgba(37, 99, 235, 0.18);
+    --green: #10b981;
+    --red: #f43f5e;
+    --amber: #f59e0b;
+    --text-1: #f8fafc;
+    --text-2: #94a3b8;
+    --text-3: #64748b;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  }
+  body {
+    background: #02050a;
+    color: var(--text-1);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    font-variant-numeric: tabular-nums;
+  }
+  .app {
+    width: 100%;
+    max-width: 440px;
+    min-height: 100vh;
+    background: var(--bg-base);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    box-shadow: 0 0 60px rgba(0,0,0,0.92);
+  }
+  .auth-gate {
+    position: fixed; inset: 0; max-width: 440px; margin: 0 auto;
+    background: radial-gradient(circle at top right, #122854 0%, #050a14 60%);
+    z-index: 70; display: flex; flex-direction: column; padding: 22px 18px; overflow-y: auto;
+  }
+  .auth-gate.hide { display: none; }
+  .auth-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px; margin-top: 16px;
+  }
+  .auth-tabs { display: flex; gap: 16px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+  .atab {
+    padding-bottom: 9px; font-size: 13.5px; font-weight: 700;
+    color: var(--text-3); background: none; border: none; cursor: pointer; position: relative;
+  }
+  .atab.on { color: #fff; }
+  .atab.on::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 2.5px; background: var(--accent); }
+  .topbar {
+    position: sticky; top: 0; z-index: 35; height: 54px; padding: 0 14px;
+    background: rgba(5, 10, 20, 0.96); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .user-avatar-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1.5px solid var(--accent); overflow: hidden;
+    background: linear-gradient(135deg, #2563eb, #0284c7);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px; color: #fff; cursor: pointer; flex-shrink: 0;
+  }
+  .user-avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
+
+  .mode-switcher {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    padding: 5px 13px; border-radius: 20px; cursor: pointer;
+    font-size: 13px; font-weight: 700; color: #fff;
+  }
+  .lang-select {
+    background: var(--bg-card); color: var(--text-1);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 5px 6px; font-size: 11px; font-weight: 600; outline: none;
+  }
+
+  .sub-tabs {
+    position: sticky; top: 54px; z-index: 30;
+    background: var(--bg-nav); border-bottom: 1px solid var(--border);
+    padding: 0 14px; display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none;
+  }
+  .sub-tabs::-webkit-scrollbar { display: none; }
+  .stab {
+    position: relative; padding: 11px 0; background: none; border: none;
+    color: var(--text-2); font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer;
+  }
+  .stab.on { color: #fff; font-weight: 700; }
+  .stab.on::after {
+    content: ""; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2.5px; background: var(--accent); border-radius: 2px 2px 0 0;
+  }
+  .tag-badge {
+    font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 4px;
+    background: rgba(16, 185, 129, 0.2); color: var(--green); margin-left: 3px; vertical-align: middle;
+  }
+
+  .main { flex: 1; padding-bottom: 82px; }
+  .view, .panel { display: none; }
+  .view.on, .panel.on { display: block; animation: fadeIn 0.15s ease-out; }
+  .panel { padding: 14px 15px 0; }
+  @keyframes fadeIn { from { opacity: 0.45; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .seg-bar { display: flex; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 3px; margin-bottom: 11px; overflow-x: auto; }
+  .sbtn { flex: 1; padding: 7px 6px; border: none; border-radius: 7px; background: none; color: var(--text-2); font-size: 11.5px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+  .sbtn.on { background: var(--brand); color: #fff; }
+  .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none; padding: 11px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+
+  .mkt-head { display: grid; grid-template-columns: 1.35fr 1fr 0.8fr; font-size: 11px; color: var(--text-3); padding: 0 4px 8px; border-bottom: 1px solid var(--border); }
+  .mkt-row { display: grid; grid-template-columns: 1.35fr 1fr 0.8fr; align-items: center; padding: 11px 4px; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .mkt-row:last-child { border-bottom: none; }
+  .coin-svg { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+  .chg-pill { display: inline-block; min-width: 68px; text-align: center; padding: 5px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+  .up { background: var(--green); color: #04130c; }
+  .dn { background: var(--red); color: #fff; }
+  .up-txt { color: var(--green); }
+  .dn-txt { color: var(--red); }
+
+  .ob-row { position: relative; display: flex; justify-content: space-between; font-size: 11px; padding: 3px 4px; border-radius: 3px; overflow: hidden; }
+  .ob-bar { position: absolute; top: 0; bottom: 0; right: 0; opacity: 0.16; pointer-events: none; }
+  .tgrid { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 10px; margin-bottom: 12px; }
+  .ibox { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; margin-bottom: 8px; }
+  .ibox-lbl { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--text-3); margin-bottom: 3px; }
+  .ibox input, .ibox select { width: 100%; background: none; border: none; outline: none; color: #fff; font-size: 13.5px; font-weight: 700; }
+  .pct-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px; }
+  .pct-btn { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 6px; padding: 4px 0; font-size: 10.5px; color: var(--text-2); text-align: center; cursor: pointer; }
+
+  .drawer { position: fixed; inset: 0; max-width: 440px; margin: 0 auto; background: var(--bg-base); z-index: 45; display: none; flex-direction: column; animation: slideIn 0.18s ease-out; }
+  .drawer.on { display: flex; }
+  @keyframes slideIn { from { transform: translateX(24px); opacity: 0.5; } to { transform: translateX(0); opacity: 1; } }
+  .dbar { height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; background: var(--bg-nav); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+  .back-btn { display: flex; align-items: center; gap: 5px; background: var(--brand-soft); border: 1px solid rgba(56, 189, 248, 0.28); color: var(--accent); padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+  .sheet-mask { position: fixed; inset: 0; max-width: 440px; margin: 0 auto; background: rgba(2, 5, 10, 0.78); z-index: 50; display: none; align-items: flex-end; }
+  .sheet-mask.on { display: flex; }
+  .sheet-box { width: 100%; background: #0e172a; border-top: 1px solid var(--border); border-radius: 20px 20px 0 0; padding: 18px 16px 26px; animation: slideUp 0.2s ease-out; }
+  @keyframes slideUp { from { transform: translateY(40px); } to { transform: translateY(0); } }
+  .mode-opt { display: flex; align-items: center; justify-content: space-between; padding: 14px; border-radius: 14px; background: var(--bg-elev); border: 1.5px solid transparent; margin-top: 10px; cursor: pointer; }
+  .mode-opt.active { border-color: var(--accent); background: rgba(37, 99, 235, 0.14); }
+
+  .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 440px; height: 64px; background: rgba(9, 17, 34, 0.97); backdrop-filter: blur(14px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); z-index: 35; }
+  .nbtn { background: none; border: none; color: var(--text-3); font-size: 11px; font-weight: 500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
+  .nbtn.on { color: var(--accent); font-weight: 700; }
+  .toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: #1e293b; color: #fff; border: 1px solid var(--accent); padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; z-index: 80; display: none; }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="toast" id="toast"></div>
-  <div class="hd">
-    <div style="display:flex;align-items:center;gap:9px;cursor:pointer" onclick="goMain('home')">
-      <div class="logo">A</div><strong style="font-size:15px;letter-spacing:.5px">APEX DIGITAL</strong>
+
+  <div class="auth-gate" id="auth-gate">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="display:flex;align-items:center;gap:9px">
+        <div class="brand-mark" style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#2563eb,#1e40af);display:flex;align-items:center;justify-content:center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><polygon points="12 2 2 19 22 19 12 2"/></svg>
+        </div>
+        <strong style="font-size:16px;letter-spacing:.6px">APEX DIGITAL</strong>
+      </div>
+      <select class="lang-select" id="authLangSel" onchange="setLang(this.value)">
+        <option value="en">EN · English</option><option value="zh-TW">繁體中文</option><option value="zh-CN">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option><option value="id">Indonesia</option><option value="es">Español</option><option value="ru">Русский</option><option value="ar">العربية</option>
+      </select>
     </div>
-    <button class="back" onclick="openSub('首页 / 安全中心','sec')">🛡️ 安全中心</button>
+
+    <div style="margin-top:24px">
+      <div style="font-size:22px;font-weight:800;line-height:1.3" data-k="auth_title">Institutional Digital Asset & RWA Portal</div>
+      <div style="font-size:12px;color:var(--text-2);margin-top:6px" data-k="auth_sub">U.S. FinCEN MSB Registered · Multi-Chain Custody</div>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="atab on" id="atab-login" onclick="switchAuthTab('login')" data-k="sign_in">Sign In</button>
+        <button class="atab" id="atab-reg" onclick="switchAuthTab('reg')" data-k="register">Create Account</button>
+        <button class="atab" id="atab-reset" onclick="switchAuthTab('reset')" data-k="reset_pw">Reset Password</button>
+      </div>
+
+      <div id="auth-form-login">
+        <div class="ibox"><div class="ibox-lbl"><span data-k="email_lbl">Email / Account</span></div><input type="email" id="l-email" value="alex.trader@apexdigital.us"/></div>
+        <div class="ibox"><div class="ibox-lbl"><span data-k="pw_lbl">Password</span><span style="color:var(--accent);cursor:pointer" onclick="switchAuthTab('reset')" data-k="forgot_q">Forgot?</span></div><input type="password" id="l-pw" value="Apex2026!"/></div>
+        <button class="btn-primary" style="width:100%;margin-top:6px" onclick="doLogin()" data-k="sign_in">Sign In</button>
+      </div>
+
+      <div id="auth-form-reg" style="display:none">
+        <div class="ibox"><div class="ibox-lbl"><span data-k="email_lbl">Email Address</span></div><input type="email" id="r-email" placeholder="name@domain.com"/></div>
+        <div class="ibox"><div class="ibox-lbl"><span data-k="code_lbl">Email Code</span><span style="color:var(--accent);cursor:pointer" onclick="sendCode('r-code')" data-k="send_code">Send Code</span></div><input type="text" id="r-code" placeholder="6-digit code"/></div>
+        <div class="ibox"><div class="ibox-lbl"><span data-k="pw_lbl">Set Password</span></div><input type="password" id="r-pw" placeholder="Min. 8 characters"/></div>
+        <div style="font-size:11px;color:var(--text-3);margin-bottom:10px">By registering, you agree to APEX <span style="color:var(--accent);text-decoration:underline;cursor:pointer" onclick="openSub('Terms & Privacy Policy','terms')">Terms & Privacy Policy</span>.</div>
+        <button class="btn-primary" style="width:100%" onclick="doRegister()" data-k="register">Create Account</button>
+      </div>
+
+      <div id="auth-form-reset" style="display:none">
+        <div class="ibox"><div class="ibox-lbl"><span data-k="email_lbl">Registered Email</span></div><input type="email" id="f-email" placeholder="name@domain.com"/></div>
+        <div class="ibox"><div class="ibox-lbl"><span data-k="code_lbl">Verification Code</span><span style="color:var(--accent);cursor:pointer" onclick="sendCode('f-code')" data-k="send_code">Send Code</span></div><input type="text" id="f-code" placeholder="6-digit code"/></div>
+        <div class="ibox"><div class="ibox-lbl"><span data-k="new_pw">New Password</span></div><input type="password" id="f-pw" placeholder="Enter new password"/></div>
+        <button class="btn-primary" style="width:100%;margin-top:6px" onclick="doResetPw()" data-k="confirm_reset">Confirm Reset Password</button>
+      </div>
+    </div>
+
+    <div style="margin-top:auto;padding-top:18px;text-align:center;font-size:11px;color:var(--text-3)">
+      APEX Digital Holdings Inc. · 100 Wall Street, New York, NY 10005, USA
+    </div>
   </div>
 
-  <div class="main">
-    <!-- 1. HOME -->
-    <div id="v-home" class="view on">
-      <div class="subbar">
-        <button class="stab on" onclick="goPanel('home','ov',this)">总览 Overview</button>
-        <button class="stab" onclick="goPanel('home','no',this)">系统公告</button>
-        <button class="stab" onclick="goPanel('home','vp',this)">VIP 福利</button>
-      </div>
-      <div id="home-ov" class="panel on">
-        <div class="card" style="background:linear-gradient(135deg,#102240,#0b1322);border-color:rgba(59,130,246,.3)">
-          <div style="font-size:11px;color:#60a5fa;font-weight:700;margin-bottom:5px">INSTITUTIONAL EXCHANGE</div>
-          <div style="font-size:17px;font-weight:800;margin-bottom:6px">全球数字资产与 RWA 机构交易平台</div>
-          <div style="font-size:12px;color:var(--mut);margin-bottom:12px">多级风控架构 · 毫秒级撮合引擎</div>
-          <button class="btn" onclick="goMain('trade')">立即进入交易 →</button>
-        </div>
-        <div class="qgrid">
-          <div class="qitem" onclick="openSub('首页 / 快速充币','dep')"><b>↓</b><br>充币</div>
-          <div class="qitem" onclick="openSub('首页 / 资金提现','wd')"><b>↑</b><br>提现</div>
-          <div class="qitem" onclick="openSub('首页 / 零费率闪兑','conv')"><b>⇅</b><br>闪兑</div>
-          <div class="qitem" onclick="openSub('首页 / 资金账单','his')"><b>📄</b><br>账单</div>
-        </div>
-        <div style="font-weight:700;font-size:14.5px;margin-bottom:8px">热门行情</div>
-        <div class="card" style="padding:2px 12px" id="hot-list"></div>
-      </div>
-      <div id="home-no" class="panel">
-        <div class="card"><b>APEX 正式上线美国国债 RWA 收益池</b><p style="font-size:12px;color:var(--mut);margin-top:6px">支持 USDT 一键申购 USTB 份额，年化 5.28% 每日派息。</p></div>
-        <div class="card"><b>BTC/USDT 与 ETH/USDT 挂单 0 手续费</b><p style="font-size:12px;color:var(--mut);margin-top:6px">VIP 1 及以上等级账户享受 Maker 零费率权益。</p></div>
-      </div>
-      <div id="home-vp" class="panel">
-        <div class="card"><b>VIP 1 专属 50 USDT 返佣礼券</b><p style="font-size:12px;color:var(--mut);margin:6px 0 12px">累计完成 500 USDT 交易即可领取。</p><button class="btn" onclick="msg('已领取 50 USDT 抵扣券')">立即领取</button></div>
-      </div>
+  <header class="topbar">
+    <div class="user-avatar-btn" id="top-avatar" onclick="openUserCenter()">A</div>
+    <div class="mode-switcher" onclick="openModeSheet()">
+      <span id="cur-mode-txt" data-k="mode_ex">Exchange</span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
     </div>
+    <select class="lang-select" id="langSel" onchange="setLang(this.value)">
+      <option value="en">EN</option><option value="zh-TW">繁中</option><option value="zh-CN">简中</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option><option value="id">ID</option><option value="es">ES</option><option value="ru">RU</option><option value="ar">AR</option>
+    </select>
+  </header>
+  <main class="main">
+    <section id="v-home" class="view on">
+      <div class="sub-tabs">
+        <button class="stab on" data-k="ov" onclick="goPanel('home','ov',this)">Overview</button>
+        <button class="stab" data-k="no" onclick="goPanel('home','no',this)">Announcements</button>
+        <button class="stab" data-k="vp" onclick="goPanel('home','vp',this)">VIP & Referral</button>
+      </div>
 
-    <!-- 2. MARKETS -->
-    <div id="v-markets" class="view">
-      <div class="subbar">
-        <button class="stab on" onclick="setCat('SPOT',this)">现货 Spot</button>
-        <button class="stab" onclick="setCat('FUT',this)">永续合约</button>
-        <button class="stab" onclick="setCat('RWA',this)">RWA 实物</button>
-        <button class="stab" onclick="setCat('FAV',this)">自选</button>
+      <div id="home-ov" class="panel on">
+        <div class="card" style="background:linear-gradient(135deg,#0f2042 0%,#0a1120 100%);border-color:rgba(56,189,248,0.28)">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:11.5px;color:var(--text-2)" data-k="est_tot">Est. Total Value (USD)</span>
+            <span style="font-size:11px;color:var(--accent);cursor:pointer;font-weight:700" onclick="toggleEye()" id="eye-btn">👁️ Hide</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;margin:6px 0 4px">
+            <div style="font-size:28px;font-weight:800;letter-spacing:-0.5px" id="home-bal">$10,000.00</div>
+            <button class="btn-primary" style="padding:8px 16px;font-size:12.5px" onclick="openSub('Deposit Crypto','dep')" data-k="dep">Deposit</button>
+          </div>
+          <div style="font-size:11.5px;color:var(--green);font-weight:600">Today's PnL +$142.80 (+1.45%)</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px">
+          <div class="card" style="padding:11px 4px;margin:0;text-align:center;cursor:pointer" onclick="openSub('Deposit Crypto','dep')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+            <div style="font-size:11px;margin-top:4px;font-weight:600" data-k="dep">Deposit</div>
+          </div>
+          <div class="card" style="padding:11px 4px;margin:0;text-align:center;cursor:pointer" onclick="openSub('Withdraw Crypto','wd')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><path d="M12 15V3m0 0L8 7m4-4l4 4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+            <div style="font-size:11px;margin-top:4px;font-weight:600" data-k="wd">Withdraw</div>
+          </div>
+          <div class="card" style="padding:11px 4px;margin:0;text-align:center;cursor:pointer" onclick="openSub('Instant Convert','conv')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><path d="M7 10l5-6 5 6M17 14l-5 6-5-6"/></svg>
+            <div style="font-size:11px;margin-top:4px;font-weight:600" data-k="conv">Convert</div>
+          </div>
+          <div class="card" style="padding:11px 4px;margin:0;text-align:center;cursor:pointer" onclick="openSub('Trading Bots','bots')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 16h.01M16 16h.01"/></svg>
+            <div style="font-size:11px;margin-top:4px;font-weight:600" data-k="bots">Bots</div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span style="font-weight:700;font-size:14.5px" data-k="hot">Hot Markets</span>
+          <span style="font-size:12px;color:var(--accent);cursor:pointer;font-weight:600" onclick="goMain('markets')" data-k="view_all">All 100 Pairs ›</span>
+        </div>
+        <div class="card" style="padding:10px 12px">
+          <div class="mkt-head"><span>Pair / 24h Vol</span><span style="text-align:right">Last Price</span><span style="text-align:right">24h Chg%</span></div>
+          <div id="hot-list"></div>
+        </div>
+      </div>
+
+      <div id="home-no" class="panel">
+        <div class="card"><div style="font-size:10.5px;color:var(--accent);font-weight:700;margin-bottom:4px">TRADFI LISTING</div><b>Tokenized U.S. Equities (AAPLx, NVDAx, TSLAx) Now Live</b><p style="font-size:12px;color:var(--text-2);margin-top:6px">Trade fractional U.S. stocks and Treasury bills 24/7 settled in USDT.</p></div>
+        <div class="card"><div style="font-size:10.5px;color:var(--green);font-weight:700;margin-bottom:4px">INSTITUTIONAL CUSTODY</div><b>100% Proof of Reserves (PoR) Monthly Audit Completed</b><p style="font-size:12px;color:var(--text-2);margin-top:6px">Verified 1:1 on-chain reserve backing across BTC, ETH, USDT, and USDC.</p></div>
+      </div>
+
+      <div id="home-vp" class="panel">
+        <div class="card" style="border-color:rgba(245,158,11,0.35)">
+          <div style="font-size:14.5px;font-weight:800;color:#fbbf24;margin-bottom:4px">VIP 1 Institutional Tier</div>
+          <div style="font-size:12px;color:var(--text-2);margin-bottom:10px">Maker Fee: 0.00% · Taker Fee: 0.05% · 24h Withdrawal Limit: 2,000,000 USDT</div>
+          <button class="btn-primary" style="width:100%" onclick="openSub('Referral Program','ref')">Invite Friends & Earn 40% Commission</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="v-markets" class="view">
+      <div class="sub-tabs">
+        <button class="stab on" onclick="setCat('SPOT',this)" data-k="tab_spot">Spot</button>
+        <button class="stab" onclick="setCat('FUT',this)" data-k="tab_fut">Perpetual</button>
+        <button class="stab" onclick="setCat('RWA',this)">TradFi / RWA <span class="tag-badge">Stocks</span></button>
+        <button class="stab" onclick="setCat('FAV',this)" data-k="tab_fav">Favorites</button>
       </div>
       <div class="panel on">
-        <div class="ibox"><input id="q" placeholder="搜索交易对 (BTC, ETH, PAXG)..." oninput="renderM()"/></div>
-        <div class="seg">
-          <button class="sbtn on" onclick="setSort('ALL',this)">全部交易对</button>
-          <button class="sbtn" onclick="setSort('UP',this)">24h 涨幅榜</button>
+        <div class="ibox" style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="q" placeholder="Search 100 coins & U.S. stocks (BTC, NVDAx, AAPLx)..." oninput="renderM()" style="font-size:13px;font-weight:500"/>
         </div>
-        <div class="card" style="padding:2px 12px" id="m-list"></div>
+        <div class="seg-bar">
+          <button class="sbtn on" onclick="setSort('ALL',this)">All Pairs (100)</button>
+          <button class="sbtn" onclick="setSort('UP',this)">24h Gainers</button>
+          <button class="sbtn" onclick="setSort('VOL',this)">24h Volume</button>
+        </div>
+        <div class="card" style="padding:10px 12px">
+          <div class="mkt-head"><span>Pair / 24h Vol</span><span style="text-align:right">Last Price</span><span style="text-align:right">24h Chg%</span></div>
+          <div id="m-list"></div>
+        </div>
       </div>
-    </div>
-
-    <!-- 3. TRADE -->
-    <div id="v-trade" class="view">
-      <div class="subbar">
-        <button class="stab on" onclick="setTMode('现货交易 Spot',this)">现货交易</button>
-        <button class="stab" onclick="setTMode('杠杆 10x Margin',this)">杠杆 10x</button>
-        <button class="stab" onclick="setTMode('智能网格 Grid',this)">网格策略</button>
+    </section>
+        <section id="v-trade" class="view">
+      <div class="sub-tabs">
+        <button class="stab on" onclick="setTMode('Spot · 0.00% Maker',this)" data-k="tab_spot">Spot</button>
+        <button class="stab" onclick="setTMode('Perpetual 20x',this)" data-k="tab_fut">Perpetual</button>
+        <button class="stab" onclick="openSub('Trading Bots','bots')" data-k="bots">Trading Bots</button>
       </div>
       <div class="panel on">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
           <div style="display:flex;align-items:center;gap:9px;cursor:pointer" onclick="goMain('markets')">
-            <div class="badge" id="tb" style="background:#f59e0b">B</div>
-            <div><strong id="tp">BTC / USDT ▼</strong><div style="font-size:11px;color:#3b82f6" id="tm">现货交易 Spot</div></div>
+            <div class="coin-svg" id="tb"></div>
+            <div>
+              <div style="font-size:15.5px;font-weight:800"><span id="tp">BTC/USDT</span> <span style="font-size:11px;color:var(--text-2)">▾</span></div>
+              <div style="font-size:11px;color:var(--accent);font-weight:600" id="tm">Spot · 0.00% Maker</div>
+            </div>
           </div>
-          <div style="text-align:right"><strong style="font-size:19px" id="tpr">60,287.48</strong><div style="font-size:11.5px;color:var(--grn)" id="tpct">+1.92%</div></div>
+          <div style="text-align:right">
+            <div style="font-size:19px;font-weight:800" id="tpr">96,420.50</div>
+            <div style="font-size:11.5px;font-weight:700" class="up-txt" id="tpct">+2.14%</div>
+          </div>
         </div>
-        <div class="card" style="padding:9px"><svg id="svg" width="100%" height="105" viewBox="0 0 360 105"></svg></div>
+
+        <div class="card" style="padding:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:10px;color:var(--text-3)">
+            <div style="display:flex;gap:8px" id="ohlc-bar">
+              <span style="color:#f59e0b">MA5: <b id="ma5">96,485.10</b></span>
+              <span style="color:#38bdf8">MA10: <b id="ma10">96,190.40</b></span>
+            </div>
+            <div style="display:flex;gap:6px">
+              <span class="tf-item" style="color:#fff;font-weight:700;cursor:pointer" onclick="setTF(1,this)">1m</span>
+              <span class="tf-item" style="cursor:pointer" onclick="setTF(2,this)">15m</span>
+              <span class="tf-item" style="cursor:pointer" onclick="setTF(3,this)">1H</span>
+              <span class="tf-item" style="cursor:pointer" onclick="setTF(4,this)">1D</span>
+              <span style="color:var(--accent);font-weight:700;cursor:pointer;margin-left:4px" onclick="toggleInd()" id="ind-btn">MA</span>
+            </div>
+          </div>
+          <svg id="svg" width="100%" height="128" viewBox="0 0 360 128" onclick="inspectCandle(event)" style="cursor:crosshair"></svg>
+        </div>
+
         <div class="tgrid">
           <div>
-            <div class="seg">
-              <button class="sbtn on" id="sb" style="background:var(--grn);color:#03150e" onclick="setSide('buy')">买入 Buy</button>
-              <button class="sbtn" id="ss" onclick="setSide('sell')">卖出 Sell</button>
+            <div class="seg-bar" style="margin-bottom:8px">
+              <button class="sbtn on" id="sb" style="background:var(--green);color:#03150e" onclick="setSide('buy')" data-k="buy">Buy</button>
+              <button class="sbtn" id="ss" onclick="setSide('sell')" data-k="sell">Sell</button>
             </div>
-            <div class="ibox"><div style="font-size:10.5px;color:var(--mut)">价格 (USDT)</div><input type="number" id="ip" value="60287.48"/></div>
-            <div class="ibox"><div style="font-size:10.5px;color:var(--mut)">数量 (<span id="is">BTC</span>)</div><input type="number" id="ia" placeholder="0.00"/></div>
-            <div style="font-size:11px;color:var(--mut);margin-bottom:8px">可用: <b style="color:#fff" id="av">10,000.00 USDT</b></div>
-            <button class="btn" id="subbtn" style="width:100%;background:var(--grn);color:#03150e" onclick="order()">买入 BTC</button>
+            <div class="ibox"><div class="ibox-lbl"><span>Price</span><span>USDT</span></div><input type="number" id="ip" value="96420.50"/></div>
+            <div class="ibox"><div class="ibox-lbl"><span>Amount</span><span id="is">BTC</span></div><input type="number" id="ia" placeholder="0.0000"/></div>
+            <div class="pct-row">
+              <div class="pct-btn" onclick="fillPct(.25)">25%</div>
+              <div class="pct-btn" onclick="fillPct(.5)">50%</div>
+              <div class="pct-btn" onclick="fillPct(.75)">75%</div>
+              <div class="pct-btn" onclick="fillPct(1)">100%</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);margin-bottom:8px">
+              <span data-k="avail">Avail</span><b style="color:#fff" id="av">10,000.00 USDT</b>
+            </div>
+            <button class="btn-primary" id="subbtn" style="width:100%;background:var(--green);color:#03150e" onclick="order()">Buy BTC</button>
           </div>
+
           <div class="card" style="padding:8px;margin:0;display:flex;flex-direction:column;justify-content:space-between">
-            <div style="font-size:11px;text-align:center;color:#cbd5e1">买卖盘口</div>
-            <script>
-const CS=[{s:'BTC',p:'BTC / USDT',v:'Vol 1.2B',pr:60287.48,c:1.92,bg:'#f59e0b',b:'B',cat:'SPOT',fav:1},{s:'ETH',p:'ETH / USDT',v:'Vol 892M',pr:3184.20,c:2.45,bg:'#3b82f6',b:'E',cat:'SPOT',fav:1},{s:'SOL',p:'SOL / USDT',v:'Vol 456M',pr:188.65,c:-0.64,bg:'#a855f7',b:'S',cat:'FUT',fav:0},{s:'TON',p:'TON / USDT',v:'Vol 210M',pr:5.42,c:4.18,bg:'#0ea5e9',b:'T',cat:'FUT',fav:0},{s:'PAXG',p:'PAXG / USDT',v:'Vol 95M',pr:2742.50,c:.85,bg:'#eab308',b:'G',cat:'RWA',fav:1}];
-let cur=CS[0],cat='SPOT',srt='ALL',side='buy',usdt=10000,btc=0,rwa=0,ords=[],tx=[{t:'充币 Deposit',a:'+10,000.00 USDT',tm:'今天 14:20'}];
-function goMain(t){closeSub();document.querySelectorAll('.view,.nbtn').forEach(e=>e.classList.remove('on'));document.getElementById('v-'+t).classList.add('on');document.getElementById('n-'+t).classList.add('on')}
-function goPanel(v,p,btn){const el=document.getElementById('v-'+v);el.querySelectorAll('.stab,.panel').forEach(e=>e.classList.remove('on'));btn.classList.add('on');document.getElementById(v+'-'+p).classList.add('on')}
-function openSub(title,type){
-  document.getElementById('dtitle').innerText=title;const b=document.getElementById('dbody');
-  if(type==='dep')b.innerHTML=`<div class="card"><div style="font-size:12px;color:var(--mut)">TRC20 充值地址</div><div style="word-break:break-all;background:#070d17;padding:10px;border-radius:8px;margin:8px 0 12px;font-weight:700">TX9k8mP2vL7nQ4wR9sB3xJ6yH5cD8fG2aE</div><button class="btn" style="width:100%" onclick="usdt+=5000;tx.unshift({t:'充币 Deposit',a:'+5,000.00 USDT',tm:'刚刚'});sync();closeSub();msg('+5,000 USDT 已到账')">模拟到账 +5,000 USDT</button></div>`;
-  if(type==='wd')b.innerHTML=`<div class="ibox"><input placeholder="输入 TRC20 提币地址"/></div><div class="ibox"><input type="number" id="wda" placeholder="提币金额 (可用 ${usdt.toFixed(2)})"/></div><button class="btn" style="width:100%" onclick="let v=+document.getElementById('wda').value;if(v>0&&v<=usdt){usdt-=v;tx.unshift({t:'提现 Withdraw',a:'-'+v+' USDT',tm:'刚刚'});sync();closeSub();msg('提现申请已提交')}else msg('金额无效')">确认提现</button>`;
-  if(type==='conv')b.innerHTML=`<div class="card"><div style="font-size:12px;color:var(--mut);margin-bottom:6px">消耗 USDT 闪兑为 BTC (0手续费)</div><div class="ibox"><input type="number" id="ca" placeholder="1000"/></div><button class="btn" style="width:100%" onclick="let v=+document.getElementById('ca').value;if(v>0&&v<=usdt){usdt-=v;btc+=v/60287.48;sync();closeSub();msg('闪兑成功')}else msg('余额不足')">立即闪兑</button></div>`;
-  if(type==='his')b.innerHTML=tx.map(r=>`<div class="card" style="display:flex;justify-content:space-between"><div><b>${r.t}</b><div style="font-size:11px;color:var(--mut)">${r.tm}</div></div><b style="color:var(--grn)">${r.a}</b></div>`).join('');
-  if(type==='rwa')b.innerHTML=`<div class="card"><b>申购 USTB 美债代币池 (5.28% APY)</b><div class="ibox" style="margin-top:8px"><input type="number" id="ra" value="1000"/></div><button class="btn" style="width:100%" onclick="let v=+document.getElementById('ra').value;if(v>0&&v<=usdt){usdt-=v;rwa+=v;sync();closeSub();msg('申购成功')}else msg('余额不足')">确认申购</button></div>`;
-  if(type==='sec')b.innerHTML=`<div class="card">Google 双重验证 (2FA) <span class="up" style="float:right">已开启</span></div><div class="card">防钓鱼码 <span style="float:right;color:#3b82f6">APEX88</span></div>`;
-  document.getElementById('drw').classList.add('on');
-}
-function closeSub(){document.getElementById('drw').classList.remove('on')}
-function setCat(c,b){cat=c;document.querySelectorAll('#v-markets .stab').forEach(e=>e.classList.remove('on'));b.classList.add('on');renderM()}
-function setSort(s,b){srt=s;document.querySelectorAll('#v-markets .sbtn').forEach(e=>e.classList.remove('on'));b.classList.add('on');renderM()}
-function renderM(){
-  const q=(document.getElementById('q').value||'').toLowerCase();
-  const h=c=>`<div class="row" onclick="goTrade('${c.s}')"><div style="display:flex;align-items:center;gap:10px"><div class="badge" style="background:${c.bg}">${c.b}</div><div><b>${c.p}</b><div style="font-size:11px;color:var(--mut)">${c.v}</div></div></div><div style="text-align:right"><b>${c.pr}</b><br><span class="${c.c>=0?'up':'dn'}">${c.c>=0?'+':''}${c.c}%</span></div></div>`;
-  document.getElementById('hot-list').innerHTML=CS.slice(0,3).map(h).join('');
-  let l=CS.filter(c=>c.p.toLowerCase().includes(q));
-  if(cat==='FAV')l=l.filter(c=>c.fav);else if(cat!=='SPOT')l=l.filter(c=>c.cat===cat);
-  if(srt==='UP')l=[...l].sort((a,b)=>b.c-a.c);
-  document.getElementById('m-list').innerHTML=l.map(h).join('')||'<div style="padding:14px;text-align:center;color:var(--mut)">无匹配交易对</div>';
-}
-function goTrade(s){
-  cur=CS.find(c=>c.s===s)||CS[0];
-  document.getElementById('tb').style.background=cur.bg;document.getElementById('tb').innerText=cur.b;
-  document.getElementById('tp').innerText=cur.p+' ▼';document.getElementById('tpr').innerText=cur.pr;
-  document.getElementById('tpct').innerText=(cur.c>=0?'+':'')+cur.c+'%';document.getElementById('ip').value=cur.pr;
-  document.getElementById('is').innerText=cur.s;document.getElementById('mid').innerText=cur.pr;
-  updBtn();ob();chart();goMain('trade');
-}
-function setTMode(m,b){document.querySelectorAll('#v-trade .stab').forEach(e=>e.classList.remove('on'));b.classList.add('on');document.getElementById('tm').innerText=m}
-function setSide(s){
-  side=s;const b1=document.getElementById('sb'),b2=document.getElementById('ss'),sub=document.getElementById('subbtn');
-  b1.style.background=s==='buy'?'var(--grn)':'none';b1.style.color=s==='buy'?'#03150e':'var(--mut)';
-  b2.style.background=s==='sell'?'var(--red)':'none';b2.style.color=s==='sell'?'#fff':'var(--mut)';
-  sub.style.background=s==='buy'?'var(--grn)':'var(--red)';sub.style.color=s==='buy'?'#03150e':'#fff';updBtn();
-}
-function updBtn(){document.getElementById('subbtn').innerText=(side==='buy'?'买入 ':'卖出 ')+cur.s}
-function order(){
-  const p=+document.getElementById('ip').value,a=+document.getElementById('ia').value;
-  if(!a||a<=0)return msg('请输入数量');if(side==='buy'&&p*a>usdt)return msg('USDT 余额不足');
-  if(side==='buy'){usdt-=p*a;if(cur.s==='BTC')btc+=a}else usdt+=p*a;
-  ords.unshift({id:Date.now(),p:cur.p,s:side==='buy'?'买入':'卖出',pr:p,a});document.getElementById('ia').value='';
-  sync();showOrd('open');msg('委托已提交');
-}
-function showOrd(t,b){
-  if(b){b.parentElement.querySelectorAll('.sbtn').forEach(e=>e.classList.remove('on'));b.classList.add('on')}
-  document.getElementById('oc').innerText=ords.length;const box=document.getElementById('obox');
-  box.innerHTML=t==='open'?(ords.map(o=>`<div class="row" style="text-align:left"><div><b style="color:${o.s==='买入'?'var(--grn)':'var(--red)'}">${o.s} ${o.p}</b><div style="font-size:11px">价格 ${o.pr} · 数量 ${o.a}</div></div><button class="back" onclick="ords=ords.filter(x=>x.id!==${o.id});showOrd('open')">撤单</button></div>`).join('')||'暂无当前委托订单'):'成交记录已结算至现货账户';
-}
-function ob(){
-  let a='',b='';for(let i=3;i>=1;i--)a+=`<div style="display:flex;justify-content:space-between;font-size:10.5px"><span style="color:var(--red)">${(cur.pr*(1+i*.0006)).toFixed(2)}</span><span>${(Math.random()+.1).toFixed(2)}</span></div>`;
-  for(let i=1;i<=3;i++)b+=`<div style="display:flex;justify-content:space-between;font-size:10.5px"><span style="color:var(--grn)">${(cur.pr*(1-i*.0006)).toFixed(2)}</span><span>${(Math.random()+.1).toFixed(2)}</span></div>`;
-  document.getElementById('asks').innerHTML=a;document.getElementById('bids').innerHTML=b;
-}
-function chart(){let d='M 8 80';for(let x=35;x<=350;x+=35)d+=` L ${x} ${(55+Math.sin(x*.09)*28).toFixed(1)}`;document.getElementById('svg').innerHTML=`<path d="${d}" fill="none" stroke="#0ecb81" stroke-width="2.5"/>`}
-function sync(){
-  const tot=usdt+rwa+btc*60287.48;document.getElementById('av').innerText=usdt.toFixed(2)+' USDT';
-  document.getElementById('ptot').innerText=tot.toFixed(2);document.getElementById('psp').innerText=usdt.toFixed(2);
-  document.getElementById('prw').innerText=rwa.toFixed(2);document.getElementById('wu').innerText=usdt.toFixed(2);document.getElementById('wb').innerText=btc.toFixed(4);
-}
-function msg(m){const t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
-renderM();ob();chart();
-</script>
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-3);padding:0 4px 4px"><span>Price</span><span>Qty</span></div>
+            <div id="asks"></div>
+            <div style="text-align:center;font-weight:800;font-size:13.5px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:4px 0;margin:2px 0" id="mid">96,420.50</div>
+            <div id="bids"></div>
+          </div>
+        </div>
+
+        <div class="seg-bar">
+          <button class="sbtn on" onclick="showOrd('open',this)">Open Orders (<span id="oc">0</span>)</button>
+          <button class="sbtn" onclick="showOrd('his',this)">Order History</button>
+        </div>
+        <div class="card" id="obox" style="font-size:12px;color:var(--text-3);text-align:center">No open orders</div>
+      </div>
+    </section>
+
+    <section id="v-rwa" class="view">
+      <div class="sub-tabs">
+        <button class="stab on" onclick="goPanel('rwa','stocks',this)">TradFi Stocks</button>
+        <button class="stab" onclick="goPanel('rwa','aistock',this)">AI Stock Quant <span class="tag-badge">AI</span></button>
+        <button class="stab" onclick="goPanel('rwa','funds',this)">Funds</button>
+        <button class="stab" onclick="goPanel('rwa','gold',this)">Gold & T-Bills</button>
+      </div>
+      <div id="rwa-stocks" class="panel on"><div class="card" style="padding:10px 12px"><div id="rwa-stock-list"></div></div></div>
+      <div id="rwa-aistock" class="panel">
+        <div class="card" style="border-color:rgba(56,189,248,0.35)">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong>APEX Neural Alpha · U.S. Tech AI</strong><span class="chg-pill up" style="min-width:auto;padding:2px 8px">+28.4% APY</span></div>
+          <p style="font-size:12px;color:var(--text-2);margin-bottom:12px">Automated AI momentum trading across NVDAx, AAPLx, MSFTx & QQQx.</p>
+          <button class="btn-primary" style="width:100%" onclick="openSub('AI Stock Quant Allocation','aistock')">Allocate USDT to AI Strategy</button>
+        </div>
+      </div>
+      <div id="rwa-funds" class="panel">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>APEX Delta-Neutral Arbitrage Fund</b><span class="chg-pill up" style="min-width:auto;padding:2px 8px">14.8% APY</span></div>
+          <p style="font-size:12px;color:var(--text-2);margin-bottom:12px">Market-neutral funding rate arbitrage across BTC & ETH perpetuals.</p>
+          <button class="btn-primary" style="width:100%" onclick="openSub('Subscribe Institutional Fund','fund')">Subscribe Fund</button>
+        </div>
+      </div>
+      <div id="rwa-gold" class="panel">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>USTB · U.S. Treasury Bill Token</b><span class="chg-pill up" style="min-width:auto;padding:2px 8px">5.15% APY</span></div>
+          <button class="btn-primary" style="width:100%;margin-top:8px" onclick="openSub('Subscribe U.S. Treasury','fund')">Subscribe USTB</button>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>PAXG · Physical London Gold</b><span class="chg-pill up" style="min-width:auto;padding:2px 8px">$2,685.40</span></div>
+          <button class="btn-primary" style="width:100%;margin-top:8px" onclick="goTrade('PAXG')">Trade PAXG/USDT</button>
+        </div>
+      </div>
+    </section>
+        <section id="v-profile" class="view">
+      <div id="assets-ex-mode">
+        <div class="sub-tabs">
+          <button class="stab on" onclick="goPanel('profile','ov',this)" data-k="ov">Overview</button>
+          <button class="stab" onclick="goPanel('profile','sp',this)">Spot</button>
+          <button class="stab" onclick="goPanel('profile','earn',this)">Funds & AI</button>
+        </div>
+        <div id="profile-ov" class="panel on">
+          <div class="card" style="background:linear-gradient(145deg,#101c32,#0a111f)">
+            <div style="font-size:12px;color:var(--text-2)" data-k="est_tot">Est. Total Value (USD)</div>
+            <div style="font-size:28px;font-weight:800;margin:4px 0 12px" id="ptot">$10,000.00</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border-top:1px solid var(--border);padding-top:10px;font-size:12px">
+              <div><span style="color:var(--text-3)">Spot</span><br><b id="psp">10,000.00</b></div>
+              <div><span style="color:var(--text-3)">AI & Funds</span><br><b id="prw">0.00</b></div>
+              <div><span style="color:var(--text-3)">Bots</span><br><b id="pbot">0.00</b></div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">
+            <button class="btn-primary" style="padding:9px 4px;font-size:12px" onclick="openSub('Deposit Crypto','dep')" data-k="dep">Deposit</button>
+            <button class="card" style="padding:9px 4px;margin:0;text-align:center;font-size:12px;font-weight:700;cursor:pointer" onclick="openSub('Withdraw Crypto','wd')" data-k="wd">Withdraw</button>
+            <button class="card" style="padding:9px 4px;margin:0;text-align:center;font-size:12px;font-weight:700;cursor:pointer" onclick="openSub('Instant Convert','conv')" data-k="conv">Convert</button>
+          </div>
+          <div class="card" style="padding:13px 15px;cursor:pointer;display:flex;justify-content:space-between" onclick="openSub('Transaction Ledger','his')"><span>Transaction & Order Ledger</span><span style="color:var(--text-3)">›</span></div>
+          <div class="card" style="padding:13px 15px;cursor:pointer;display:flex;justify-content:space-between" onclick="switchMode('web3')"><span>Switch to Web3 DeFi Wallet</span><span style="color:var(--accent);font-weight:700">Open ›</span></div>
+        </div>
+        <div id="profile-sp" class="panel">
+          <div class="card">
+            <div class="mkt-row" style="grid-template-columns:1fr 1fr"><div><b>USDT</b><div style="font-size:11px;color:var(--text-3)">TetherUS</div></div><div style="text-align:right"><b id="wu">10,000.00</b><div style="font-size:11px;color:var(--text-3)">Available</div></div></div>
+            <div class="mkt-row" style="grid-template-columns:1fr 1fr"><div><b>BTC</b><div style="font-size:11px;color:var(--text-3)">Bitcoin</div></div><div style="text-align:right"><b id="wb">0.0000</b><div style="font-size:11px;color:var(--text-3)">Available</div></div></div>
+          </div>
+        </div>
+        <div id="profile-earn" class="panel">
+          <div class="card">
+            <div style="font-size:12px;color:var(--text-2);margin-bottom:6px">Active AI Quant & Institutional Funds</div>
+            <div style="font-size:20px;font-weight:800" id="earn-bal">$0.00 USDT</div>
+            <button class="btn-primary" style="width:100%;margin-top:12px" onclick="goMain('rwa')">Explore AI Quant & Funds</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="assets-web3-mode" style="display:none;padding:14px 15px 0">
+        <div class="card" style="border-color:rgba(16,185,129,0.35);background:linear-gradient(145deg,#0c2229,#09121e)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <span style="font-size:11px;color:var(--green);font-weight:700">● MULTICHAIN SELF-CUSTODY WALLET</span>
+            <span style="font-size:11px;color:var(--text-2);cursor:pointer" onclick="copyTxt('0x94A8...7E3B')">0x94A8...7E3B 📋</span>
+          </div>
+          <div style="font-size:27px;font-weight:800;margin:4px 0 12px" id="w3-tot">$4,285.40</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+            <button class="btn-primary" style="padding:8px 4px;font-size:12px;background:var(--green);color:#03150e" onclick="openSub('Web3 On-Chain Swap','w3swap')">Swap</button>
+            <button class="card" style="padding:8px 4px;margin:0;text-align:center;font-size:12px;font-weight:700;cursor:pointer" onclick="openSub('Receive On-Chain','dep')">Receive</button>
+            <button class="card" style="padding:8px 4px;margin:0;text-align:center;font-size:12px;font-weight:700;cursor:pointer" onclick="openSub('Send On-Chain','wd')">Send</button>
+          </div>
+        </div>
+        <div class="card" style="padding:10px 12px" id="w3-token-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="drawer" id="drw">
+    <div class="dbar"><button class="back-btn" onclick="closeSub()">‹ Back</button><b style="font-size:13px" id="dtitle"></b><span style="width:52px"></span></div>
+    <div style="padding:16px;overflow-y:auto;flex:1" id="dbody"></div>
+  </div>
+
+  <div class="sheet-mask" id="mode-sheet" onclick="if(event.target===this)closeModeSheet()">
+    <div class="sheet-box">
+      <div style="font-size:15px;font-weight:800;margin-bottom:4px">Select Workspace Mode</div>
+      <div class="mode-opt active" id="opt-ex" onclick="switchMode('exchange')">
+        <div><b style="font-size:14px">APEX Exchange</b><div style="font-size:11.5px;color:var(--text-2);margin-top:2px">Spot, Perpetuals, RWA U.S. Stocks & AI Quant</div></div>
+        <span style="color:var(--accent);font-weight:800">●</span>
+      </div>
+      <div class="mode-opt" id="opt-w3" onclick="switchMode('web3')">
+        <div><b style="font-size:14px">APEX Web3 Wallet</b><div style="font-size:11.5px;color:var(--text-2);margin-top:2px">Multi-Chain Self-Custody, DEX Swap & DApps</div></div>
+        <span style="color:var(--text-3);font-weight:800">○</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nbtn on" id="n-home" onclick="goMain('home')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span data-k="nh">Home</span></button>
+    <button class="nbtn" id="n-markets" onclick="goMain('markets')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span data-k="nm">Markets</span></button>
+    <button class="nbtn" id="n-trade" onclick="goMain('trade')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg><span data-k="nt">Trade</span></button>
+    <button class="nbtn" id="n-rwa" onclick="goMain('rwa')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span data-k="nr">RWA & AI</span></button>
+    <button class="nbtn" id="n-profile" onclick="goMain('profile')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span data-k="np">Assets</span></button>
+  </nav>
+</div>
+<script src="app.js"></script>
 </body>
 </html>
+
 
