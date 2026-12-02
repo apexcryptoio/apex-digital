@@ -171,61 +171,31 @@ nav button{border:0;background:none;color:#73849e;font-size:10px;display:flex;fl
 <div class="mk" id="nm" onclick="cm('nm')"><div class="md" onclick="event.stopPropagation()"><div class="ti">Edit Nickname</div><input class="inp" id="ni" maxlength="20"><button class="bp" style="width:100%" onclick="if(ni.value.trim())ntx.innerText=ni.value.trim();cm('nm')">Confirm</button></div></div>
 <div class="mk" id="mm" onclick="cm('mm')"><div class="md" onclick="event.stopPropagation()"><div class="ti" id="mt" style="color:var(--a)">Notice</div><p class="mu" id="mb2" style="margin-bottom:12px"></p><button class="bp" style="width:100%" onclick="cm('mm')">OK</button></div></div>
 <script>
-const cs=[{s:'BTC',c:'#f7931a',p:60287.48,g:1.92,v:'24.8K'},{s:'ETH',c:'#627eea',p:3184.20,g:2.45,v:'182K'},{s:'SOL',c:'#14f195',p:188.65,g:-0.64,v:'2.1M'},{s:'BNB',c:'#f3ba2f',p:592.10,g:0.88,v:'94K'},{s:'TON',c:'#0098ea',p:5.42,g:4.18,v:'18.4M'},{s:'SUI',c:'#4da2ff',p:1.94,g:5.12,v:'62.0M'}];
-const dc={en:{nh:'Home',nm:'Markets',nt:'Trade',na:'Assets',ea:'Est. Total Assets',dp:'Deposit',wd:'Withdraw',cv:'Convert',sp:'Spot',fu:'Futures',rw:'RWA Shares',fn:'Funds',ch:'APEX Charity',iv:'Invite',hm:'Live Markets',cr:'Spot Crypto',by:'Buy',sl:'Sell',cf:'Confirm',ac:'Account Center',mk:'Identity Verification (KYC)',ms:'Security',mi:'Invite Friends',mt:'Settings',ma:'About Us & Compliance'},zh:{nh:'首页',nm:'行情',nt:'交易',na:'资产',ea:'总资产估值',dp:'充币',wd:'提币',cv:'闪兑',sp:'现货',fu:'合约',rw:'RWA碎股',fn:'基金',ch:'APEX公益',iv:'邀请',hm:'实时行情',cr:'现货加密',by:'买入',sl:'卖出',cf:'确认',ac:'个人中心',mk:'身份认证 (KYC)',ms:'账户安全',mi:'邀请好友',mt:'设置',ma:'关于我们与合规声明'},tw:{nh:'首頁',nm:'行情',nt:'交易',na:'資產',ea:'總資產估值',dp:'充幣',wd:'提幣',cv:'閃兌',sp:'現貨',fu:'合約',rw:'RWA碎股',fn:'基金',ch:'APEX公益',iv:'邀請',hm:'即時行情',cr:'現貨加密',by:'買入',sl:'賣出',cf:'確認',ac:'個人中心',mk:'身份認證 (KYC)',ms:'帳戶安全',mi:'邀請好友',mt:'設定',ma:'關於我們與合規聲明'}};
+const cs=[{s:'BTC',c:'#f7931a',p:60287.48,g:1.92,v:'24.8K'},{s:'ETH',c:'#627eea',p:3184.20,g:2.45,v:'182K'},{s:'SOL',c:'#14f195',p:188.65,g:-0.64,v:'2.1M'},{s:'BNB',c:'#f3ba2f',p:592.10,g:.88,v:'94K'},{s:'TON',c:'#0098ea',p:5.42,g:4.18,v:'18.4M'},{s:'SUI',c:'#4da2ff',p:1.94,g:5.12,v:'62.0M'}];
+const dc={en:{nh:'Home',nm:'Markets',nt:'Trade',na:'Assets',ea:'Est. Total Assets',dp:'Deposit',wd:'Withdraw',cv:'Convert',sp:'Spot',fu:'Futures',rw:'RWA Shares',fn:'Funds',ch:'APEX Charity',iv:'Invite',hm:'Live Markets',cr:'Spot Crypto',by:'Buy',sl:'Sell',cf:'Confirm',ac:'Account Center',mk:'Identity Verification (KYC)',ms:'Security',mi:'Invite Friends',mt:'Settings',ma:'About Us & Compliance'},zh:{nh:'首页',nm:'行情',nt:'交易',na:'资产',ea:'总资产估值',dp:'充币',wd:'提币',cv:'闪兑',sp:'现货',futures:'合约',fu:'合约',rw:'RWA碎股',fn:'基金',ch:'APEX公益',iv:'邀请',hm:'实时行情',cr:'现货加密',by:'买入',sl:'卖出',cf:'确认',ac:'个人中心',mk:'身份认证 (KYC)',ms:'账户安全',mi:'邀请好友',mt:'设置',ma:'关于我们与合规声明'},tw:{nh:'首頁',nm:'行情',nt:'交易',na:'資產',ea:'總資產估值',dp:'充幣',wd:'提幣',cv:'閃兌',sp:'現貨',fu:'合約',rw:'RWA碎股',fn:'基金',ch:'APEX公益',iv:'邀請',hm:'即時行情',cr:'現貨加密',by:'買入',sl:'賣出',cf:'確認',ac:'個人中心',mk:'身份認證 (KYC)',ms:'帳戶安全',mi:'邀請好友',mt:'設定',ma:'關於我們與合規聲明'}};
 let ct='home',cc=cs[0],hb=false,nav=100;
-function fmt(p){return p>=100?p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):p.toFixed(2);}
-function rm(){
- var msEl=document.getElementById('ms');
- var q=(msEl?msEl.value:'').toUpperCase();
- var rh=function(c,i){return '<div class="mr tap" onclick="pk('+i+')"><div style="display:flex;align-items:center;gap:8px"><div class="ci" style="background:'+c.c+'">'+c.s[0]+'</div><div><b>'+c.s+'<span class="mu">/USDT</span></b><div class="mu">'+c.v+'</div></div></div><div style="text-align:right"><b>'+fmt(c.p)+'</b></div><div style="text-align:right"><span class="'+(c.g>=0?'pu':'pd')+'">'+(c.g>=0?'+':'')+c.g.toFixed(2)+'%</span></div></div>';};
- document.getElementById('hM').innerHTML=cs.slice(0,4).map(rh).join('');
- document.getElementById('fM').innerHTML=cs.map(function(c,i){return c.s.indexOf(q)>-1?rh(c,i):'';}).join('');
- document.getElementById('mPairs').innerHTML=cs.map(function(c,i){return '<div class="rw tap" onclick="pk('+i+');cm(\'pm\')"><b>'+c.s+'/USDT</b><span class="'+(c.g>=0?'up':'dn')+'">'+fmt(c.p)+'</span></div>';}).join('');
-}
-function rob(){
- var p=cc.p,s=p*0.00015,a='',b='';
- for(var i=4;i>=1;i--){a+='<div class="ob"><div class="obd" style="width:'+(15+i*16)+'%"></div><span class="dn">'+fmt(p+s*i)+'</span><span>'+(0.03*i).toFixed(3)+'</span></div>';}
- for(var j=1;j<=4;j++){b+='<div class="ob"><div class="obu" style="width:'+(15+j*15)+'%"></div><span class="up">'+fmt(p-s*j)+'</span><span>'+(0.04*j).toFixed(3)+'</span></div>';}
- document.getElementById('oa2').innerHTML=a;
- document.getElementById('ob2').innerHTML=b;
- document.getElementById('op2').innerText=fmt(p);
- document.getElementById('op').value=fmt(p);
-}
-function syn(){
- fetch('https://binance.com(JSON.stringify(cs.map(function(c){return c.s+'USDT';}))))
- .then(function(r){return r.json();})
- .then(function(d){
-  if(Array.isArray(d)){d.forEach(function(t){var c=cs.find(function(x){return x.s+'USDT'===t.symbol;});if(c){c.p=parseFloat(t.lastPrice);c.chg=parseFloat(t.priceChangePercent);c.g=c.chg;}});rm();rob();}
- }).catch(function(){});
-}
-function togB(){hb=!hb;document.getElementById('bv').innerText=hb?'••••••':'0.00';document.getElementById('eb').innerText=hb?'Show':'Hide';}
-function tab(t){ct=t;document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active');});document.getElementById('v-'+t).classList.add('active');document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-t')===t);});if(t==='trade')dk();}
-function sub(id){document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active');});document.getElementById(id).classList.add('active');}
-function pk(i){cc=cs[i];document.getElementById('cp').innerText=cc.s+'/USDT';rob();tab('trade');tm('spot');}
-function tm(m){
- ['spot','futures','options','copy','bots','convert'].forEach(function(k){document.getElementById('m-'+k).classList.remove('active');});
- document.getElementById('m-'+m).classList.add('active');
- document.getElementById('pB').style.display=(m==='spot'||m==='futures')?'block':'none';
- document.getElementById('pC').style.display=m==='convert'?'block':'none';
- var pE=document.getElementById('pE');
- pE.style.display=(m==='options'||m==='copy'||m==='bots')?'block':'none';
- if(m==='spot'||m==='futures'){document.getElementById('mb').innerText=m==='futures'?'20x Isolated · Perpetual':'Spot · 0% Maker';dk();}
- if(m==='options')pE.innerHTML='<div class="ti"><span>Short-Term Options</span><span class="ch">1m / 5m / 15m</span></div><div class="b3"><button class="bp" onclick="msg(\'Options\',\'Complete Level 1 KYC & Deposit first.\')">Call (Higher)</button><button class="bs" onclick="msg(\'Options\',\'Complete Level 1 KYC & Deposit first.\')">Put (Lower)</button></div>';
- if(m==='copy')pE.innerHTML='<div class="ti"><span>Top Lead Traders</span><span class="up">Verified PnL</span></div><div class="rw"><div><b>ApexQuant Alpha</b><div class="mu">Win Rate 78.4% · 30D ROI +142%</div></div><button class="bp" style="padding:5px 10px" onclick="msg(\'Copy Trade\',\'Deposit USDT to follow lead traders.\')">Copy</button></div>';
- if(m==='bots')pE.innerHTML='<div class="ti"><span>Automated Grid Bots</span><span class="ch">24/7 Execution</span></div><div class="rw"><div><b>Spot Neutral Grid</b><div class="mu">Automated range execution</div></div><button class="bp" style="padding:5px 10px" onclick="msg(\'Grid Bot\',\'Minimum 50 USDT required.\')">Create</button></div>';
-}
+function $(i){return document.getElementById(i)}
+function fmt(p){return p>=100?p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):p.toFixed(2)}
+function rm(){const q=($('ms')?$('ms').value:'').toUpperCase();const rh=(c,i)=>'<div class="mr tap" onclick="pk('+i+')"><div style="display:flex;align-items:center;gap:8px"><div class="ci" style="background:'+c.c+'">'+c.s[0]+'</div><div><b>'+c.s+'<span class="mu">/USDT</span></b><div class="muted">'+c.v+'</div></div></div><div style="text-align:right"><b>'+fmt(c.p)+'</b></div><div style="text-align:right"><span class="'+(c.g>=0?'pu':'pd')+'">'+(c.g>=0?'+':'')+c.g.toFixed(2)+'%</span></div></div>';if($('hM'))$('hM').innerHTML=cs.slice(0,4).map(rh).join('');if($('fM'))$('fM').innerHTML=cs.map((c,i)=>c.s.indexOf(q)>-1?rh(c,i):'').join('');if($('mp'))$('mp').innerHTML=cs.map((c,i)=>'<div class="rw tap" onclick="pk('+i+');cm(\'pm\')"><b>'+c.s+'/USDT</b><span class="'+(c.g>=0?'up':'dn')+'">'+fmt(c.p)+'</span></div>').join('');}
+function rob(){const p=cc.p,s=p*.00015;let a='',b='';for(let i=4;i>=1;i--)a+='<div class="ob"><div class="obd" style="width:'+(15+i*16)+'%"></div><span class="dn">'+fmt(p+s*i)+'</span><span>'+(.03*i).toFixed(3)+'</span></div>';for(let i=1;i<=4;i++)b+='<div class="ob"><div class="obu" style="width:'+(15+i*15)+'%"></div><span class="up">'+fmt(p-s*i)+'</span><span>'+(.04*i).toFixed(3)+'</span></div>';if($('oa2'))$('oa2').innerHTML=a;if($('ob2'))$('ob2').innerHTML=b;if($('op2'))$('op2').innerText=fmt(p);if($('op'))$('op').value=fmt(p);}
+async function syn(){try{const r=await fetch('https://binance.com(JSON.stringify(cs.map(c=>c.s+'USDT'))));const d=await r.json();d.forEach(t=>{const c=cs.find(x=>x.s+'USDT'===t.symbol);if(c){c.p=parseFloat(t.lastPrice);c.chg=c.g=parseFloat(t.priceChangePercent);}});rm();rob();}catch(e){}}
+function togB(){hb=!hb;if($('bv'))$('bv').innerText=hb?'••••••':'0.00';if($('eb'))$('eb').innerText=hb?'Show':'Hide';}
+function tab(t){ct=t;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));if($('v-'+t))$('v-'+t).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.getAttribute('data-t')===t));if(t==='trade')dk();}
+function sub(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));if($(id))$(id).classList.add('active');}
+function pk(i){cc=cs[i];if($('cp'))$('cp').innerText=cc.s+'/USDT';rob();tab('trade');tm('spot');}
+function tm(m){['spot','futures','options','copy','bots','convert'].forEach(k=>{if($('m-'+k))$('m-'+k).classList.remove('active');});if($('m-'+m))$('m-'+m).classList.add('active');if($('pB'))$('pB').style.display=(m==='spot'||m==='futures')?'block':'none';if($('pC'))$('pC').style.display=m==='convert'?'block':'none';if($('pE'))$('pE').style.display=(m==='options'||m==='copy'||m==='bots')?'block':'none';if(m==='spot'||m==='futures'){if($('mb'))$('mb').innerText=m==='futures'?'20x Isolated · Perpetual':'Spot · 0% Maker';dk();}if(m==='options'&&$('pE'))$('pE').innerHTML='<div class="ti"><span>Short-Term Options</span><span class="ch">1m / 5m / 15m</span></div><div class="b3"><button class="bp" onclick="msg(\'Options\',\'Complete Level 1 KYC & Deposit first.\')">Call (Higher)</button><button class="bs" onclick="msg(\'Options\',\'Complete Level 1 KYC & Deposit first.\')">Put (Lower)</button></div>';if(m==='copy'&&$('pE'))$('pE').innerHTML='<div class="ti"><span>Top Lead Traders</span><span class="up">Verified PnL</span></div><div class="rw"><div><b>ApexQuant Alpha</b><div class="mu">Win Rate 78.4% · 30D ROI +142%</div></div><button class="bp" style="padding:5px 10px" onclick="msg(\'Copy Trade\',\'Deposit USDT to follow lead traders.\')">Copy</button></div>';if(m==='bots'&&$('pE'))$('pE').innerHTML='<div class="ti"><span>Automated Grid Bots</span><span class="ch">24/7 Execution</span></div><div class="rw"><div><b>Spot Neutral Grid</b><div class="mu">Automated range execution</div></div><button class="bp" style="padding:5px 10px" onclick="msg(\'Grid Bot\',\'Minimum 50 USDT required.\')">Create</button></div>';}
 function conv(){tab('trade');tm('convert');}
-function sd(s){document.getElementById('sb').classList.toggle('active',s==='buy');document.getElementById('ss').classList.toggle('active',s==='sell');var b=document.getElementById('eb2');b.className=s==='buy'?'bb':'bsl';b.innerText=s==='buy'?'Buy':'Sell';}
-function tf(el){document.querySelectorAll('.tf span').forEach(function(s){s.classList.remove('active');});el.classList.add('active');dk();}
-function orw(t,n,d){nav=n;document.getElementById('rt').innerText=t;document.getElementById('rd').innerText=d;document.getElementById('rn').innerText='$'+n.toFixed(2);document.getElementById('ru').value='';document.getElementById('ro').innerText='0.0000 Shares';sub('s-rwa');}
-function sav(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(v){document.getElementById('tI').src=document.getElementById('bI').src=v.target.result;document.getElementById('tI').style.display=document.getElementById('bI').style.display='block';document.getElementById('tT').style.display=document.getElementById('bT').style.display='none';};r.readAsDataURL(f);}
-function sl(c,l){document.getElementById('lb').innerText=l+' ›';['en','zh','tw','ja','ko','es','pt','fr','de','ru','ar'].forEach(function(k){var e=document.getElementById('k-'+k);if(e)e.innerText=k===c?'✓':'';});var p=dc[c]||dc.en;document.querySelectorAll('[data-i]').forEach(function(e){var k=e.getAttribute('data-i');if(p[k])e.innerText=p[k];});}
-function om(id){document.getElementById(id).classList.add('show');}
-function cm(id){document.getElementById(id).classList.remove('show');}
-function msg(t,b){document.getElementById('mt').innerText=t;document.getElementById('mb2').innerText=b;om('mm');}
-function dk(){var kc=document.getElementById('kc');if(!kc)return;var x=kc.getContext('2d');kc.width=kc.offsetWidth||310;kc.height=125;x.clearRect(0,0,kc.width,kc.height);var y=64;for(var i=8;i<kc.width-10;i+=12){var o=y,cl=o+(Math.random()-0.48)*18,u=cl<o;x.strokeStyle=x.fillStyle=u?'#0ecb81':'#f6465d';x.beginPath();x.moveTo(i+2.5,Math.min(o,cl)-5);x.lineTo(i+2.5,Math.max(o,cl)+5);x.stroke();x.fillRect(i,Math.min(o,cl),5,Math.max(2.5,Math.abs(cl-o)));y=Math.max(18,Math.min(106,cl));}}
+function sd(s){if($('sb'))$('sb').classList.toggle('active',s==='buy');if($('ss'))$('ss').classList.toggle('active',s==='sell');if($('eb2')){$('eb2').className=s==='buy'?'bb':'bsl';$('eb2').innerText=s==='buy'?'Buy':'Sell';}}
+function tf(el){document.querySelectorAll('.tf span').forEach(s=>s.classList.remove('active'));el.classList.add('active');dk();}
+function orw(t,n,d){nav=n;if($('rt'))$('rt').innerText=t;if($('rd'))$('rd').innerText=d;if($('rn'))$('rn').innerText='$'+n.toFixed(2);if($('ru'))$('ru').value='';if($('ro'))$('ro').innerText='0.0000 Shares';sub('s-rwa');}
+function sav(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=v=>{if($('tI')){$('tI').src=v.target.result;$('tI').style.display='block';}if($('bI')){$('bI').src=v.target.result;$('bI').style.display='block';}if($('tT'))$('tT').style.display='none';if($('bT'))$('bT').style.display='none';};r.readAsDataURL(f);}
+function sl(c,l){if($('lb'))$('lb').innerText=l+' ›';['en','zh','tw','ja','ko','es','pt','fr','de','ru','ar'].forEach(k=>{if($('k-'+k))$('k-'+k).innerText=k===c?'✓':'';});const p=dc[c]||dc.en;document.querySelectorAll('[data-i]').forEach(e=>{const k=e.getAttribute('data-i');if(p[k])e.innerText=p[k];});}
+function om(id){if($(id))$(id).classList.add('show');}
+function cm(id){if($(id))$(id).classList.remove('show');}
+function msg(t,b){if($('mt'))$('mt').innerText=t;if($('mb2'))$('mb2').innerText=b;om('mm');}
+function dk(){const c=$('kc');if(!c)return;const x=c.getContext('2d');c.width=c.offsetWidth||310;c.height=125;x.clearRect(0,0,c.width,c.height);let y=64;for(let i=8;i<c.width-10;i+=12){const o=y,cl=o+(Math.random()-.48)*18,u=cl<o;x.strokeStyle=x.fillStyle=u?'#0ecb81':'#f6465d';x.beginPath();x.moveTo(i+2.5,Math.min(o,cl)-5);x.lineTo(i+2.5,Math.max(o,cl)+5);x.stroke();x.fillRect(i,Math.min(o,cl),5,Math.max(2.5,Math.abs(cl-o)));y=Math.max(18,Math.min(106,cl));}}
 rm();rob();syn();setInterval(syn,5000);
 </script>
 </body>
 </html>
+
