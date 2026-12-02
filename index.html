@@ -132,3 +132,75 @@ body{background:#03070c;color:var(--txt);display:flex;justify-content:center;min
           </div>
           <div class="card" style="padding:8px;margin:0;display:flex;flex-direction:column;justify-content:space-between">
             <div style="font-size:11px;text-align:center;color:#cbd5e1">买卖盘口</div>
+            <script>
+const CS=[{s:'BTC',p:'BTC / USDT',v:'Vol 1.2B',pr:60287.48,c:1.92,bg:'#f59e0b',b:'B',cat:'SPOT',fav:1},{s:'ETH',p:'ETH / USDT',v:'Vol 892M',pr:3184.20,c:2.45,bg:'#3b82f6',b:'E',cat:'SPOT',fav:1},{s:'SOL',p:'SOL / USDT',v:'Vol 456M',pr:188.65,c:-0.64,bg:'#a855f7',b:'S',cat:'FUT',fav:0},{s:'TON',p:'TON / USDT',v:'Vol 210M',pr:5.42,c:4.18,bg:'#0ea5e9',b:'T',cat:'FUT',fav:0},{s:'PAXG',p:'PAXG / USDT',v:'Vol 95M',pr:2742.50,c:.85,bg:'#eab308',b:'G',cat:'RWA',fav:1}];
+let cur=CS[0],cat='SPOT',srt='ALL',side='buy',usdt=10000,btc=0,rwa=0,ords=[],tx=[{t:'充币 Deposit',a:'+10,000.00 USDT',tm:'今天 14:20'}];
+function goMain(t){closeSub();document.querySelectorAll('.view,.nbtn').forEach(e=>e.classList.remove('on'));document.getElementById('v-'+t).classList.add('on');document.getElementById('n-'+t).classList.add('on')}
+function goPanel(v,p,btn){const el=document.getElementById('v-'+v);el.querySelectorAll('.stab,.panel').forEach(e=>e.classList.remove('on'));btn.classList.add('on');document.getElementById(v+'-'+p).classList.add('on')}
+function openSub(title,type){
+  document.getElementById('dtitle').innerText=title;const b=document.getElementById('dbody');
+  if(type==='dep')b.innerHTML=`<div class="card"><div style="font-size:12px;color:var(--mut)">TRC20 充值地址</div><div style="word-break:break-all;background:#070d17;padding:10px;border-radius:8px;margin:8px 0 12px;font-weight:700">TX9k8mP2vL7nQ4wR9sB3xJ6yH5cD8fG2aE</div><button class="btn" style="width:100%" onclick="usdt+=5000;tx.unshift({t:'充币 Deposit',a:'+5,000.00 USDT',tm:'刚刚'});sync();closeSub();msg('+5,000 USDT 已到账')">模拟到账 +5,000 USDT</button></div>`;
+  if(type==='wd')b.innerHTML=`<div class="ibox"><input placeholder="输入 TRC20 提币地址"/></div><div class="ibox"><input type="number" id="wda" placeholder="提币金额 (可用 ${usdt.toFixed(2)})"/></div><button class="btn" style="width:100%" onclick="let v=+document.getElementById('wda').value;if(v>0&&v<=usdt){usdt-=v;tx.unshift({t:'提现 Withdraw',a:'-'+v+' USDT',tm:'刚刚'});sync();closeSub();msg('提现申请已提交')}else msg('金额无效')">确认提现</button>`;
+  if(type==='conv')b.innerHTML=`<div class="card"><div style="font-size:12px;color:var(--mut);margin-bottom:6px">消耗 USDT 闪兑为 BTC (0手续费)</div><div class="ibox"><input type="number" id="ca" placeholder="1000"/></div><button class="btn" style="width:100%" onclick="let v=+document.getElementById('ca').value;if(v>0&&v<=usdt){usdt-=v;btc+=v/60287.48;sync();closeSub();msg('闪兑成功')}else msg('余额不足')">立即闪兑</button></div>`;
+  if(type==='his')b.innerHTML=tx.map(r=>`<div class="card" style="display:flex;justify-content:space-between"><div><b>${r.t}</b><div style="font-size:11px;color:var(--mut)">${r.tm}</div></div><b style="color:var(--grn)">${r.a}</b></div>`).join('');
+  if(type==='rwa')b.innerHTML=`<div class="card"><b>申购 USTB 美债代币池 (5.28% APY)</b><div class="ibox" style="margin-top:8px"><input type="number" id="ra" value="1000"/></div><button class="btn" style="width:100%" onclick="let v=+document.getElementById('ra').value;if(v>0&&v<=usdt){usdt-=v;rwa+=v;sync();closeSub();msg('申购成功')}else msg('余额不足')">确认申购</button></div>`;
+  if(type==='sec')b.innerHTML=`<div class="card">Google 双重验证 (2FA) <span class="up" style="float:right">已开启</span></div><div class="card">防钓鱼码 <span style="float:right;color:#3b82f6">APEX88</span></div>`;
+  document.getElementById('drw').classList.add('on');
+}
+function closeSub(){document.getElementById('drw').classList.remove('on')}
+function setCat(c,b){cat=c;document.querySelectorAll('#v-markets .stab').forEach(e=>e.classList.remove('on'));b.classList.add('on');renderM()}
+function setSort(s,b){srt=s;document.querySelectorAll('#v-markets .sbtn').forEach(e=>e.classList.remove('on'));b.classList.add('on');renderM()}
+function renderM(){
+  const q=(document.getElementById('q').value||'').toLowerCase();
+  const h=c=>`<div class="row" onclick="goTrade('${c.s}')"><div style="display:flex;align-items:center;gap:10px"><div class="badge" style="background:${c.bg}">${c.b}</div><div><b>${c.p}</b><div style="font-size:11px;color:var(--mut)">${c.v}</div></div></div><div style="text-align:right"><b>${c.pr}</b><br><span class="${c.c>=0?'up':'dn'}">${c.c>=0?'+':''}${c.c}%</span></div></div>`;
+  document.getElementById('hot-list').innerHTML=CS.slice(0,3).map(h).join('');
+  let l=CS.filter(c=>c.p.toLowerCase().includes(q));
+  if(cat==='FAV')l=l.filter(c=>c.fav);else if(cat!=='SPOT')l=l.filter(c=>c.cat===cat);
+  if(srt==='UP')l=[...l].sort((a,b)=>b.c-a.c);
+  document.getElementById('m-list').innerHTML=l.map(h).join('')||'<div style="padding:14px;text-align:center;color:var(--mut)">无匹配交易对</div>';
+}
+function goTrade(s){
+  cur=CS.find(c=>c.s===s)||CS[0];
+  document.getElementById('tb').style.background=cur.bg;document.getElementById('tb').innerText=cur.b;
+  document.getElementById('tp').innerText=cur.p+' ▼';document.getElementById('tpr').innerText=cur.pr;
+  document.getElementById('tpct').innerText=(cur.c>=0?'+':'')+cur.c+'%';document.getElementById('ip').value=cur.pr;
+  document.getElementById('is').innerText=cur.s;document.getElementById('mid').innerText=cur.pr;
+  updBtn();ob();chart();goMain('trade');
+}
+function setTMode(m,b){document.querySelectorAll('#v-trade .stab').forEach(e=>e.classList.remove('on'));b.classList.add('on');document.getElementById('tm').innerText=m}
+function setSide(s){
+  side=s;const b1=document.getElementById('sb'),b2=document.getElementById('ss'),sub=document.getElementById('subbtn');
+  b1.style.background=s==='buy'?'var(--grn)':'none';b1.style.color=s==='buy'?'#03150e':'var(--mut)';
+  b2.style.background=s==='sell'?'var(--red)':'none';b2.style.color=s==='sell'?'#fff':'var(--mut)';
+  sub.style.background=s==='buy'?'var(--grn)':'var(--red)';sub.style.color=s==='buy'?'#03150e':'#fff';updBtn();
+}
+function updBtn(){document.getElementById('subbtn').innerText=(side==='buy'?'买入 ':'卖出 ')+cur.s}
+function order(){
+  const p=+document.getElementById('ip').value,a=+document.getElementById('ia').value;
+  if(!a||a<=0)return msg('请输入数量');if(side==='buy'&&p*a>usdt)return msg('USDT 余额不足');
+  if(side==='buy'){usdt-=p*a;if(cur.s==='BTC')btc+=a}else usdt+=p*a;
+  ords.unshift({id:Date.now(),p:cur.p,s:side==='buy'?'买入':'卖出',pr:p,a});document.getElementById('ia').value='';
+  sync();showOrd('open');msg('委托已提交');
+}
+function showOrd(t,b){
+  if(b){b.parentElement.querySelectorAll('.sbtn').forEach(e=>e.classList.remove('on'));b.classList.add('on')}
+  document.getElementById('oc').innerText=ords.length;const box=document.getElementById('obox');
+  box.innerHTML=t==='open'?(ords.map(o=>`<div class="row" style="text-align:left"><div><b style="color:${o.s==='买入'?'var(--grn)':'var(--red)'}">${o.s} ${o.p}</b><div style="font-size:11px">价格 ${o.pr} · 数量 ${o.a}</div></div><button class="back" onclick="ords=ords.filter(x=>x.id!==${o.id});showOrd('open')">撤单</button></div>`).join('')||'暂无当前委托订单'):'成交记录已结算至现货账户';
+}
+function ob(){
+  let a='',b='';for(let i=3;i>=1;i--)a+=`<div style="display:flex;justify-content:space-between;font-size:10.5px"><span style="color:var(--red)">${(cur.pr*(1+i*.0006)).toFixed(2)}</span><span>${(Math.random()+.1).toFixed(2)}</span></div>`;
+  for(let i=1;i<=3;i++)b+=`<div style="display:flex;justify-content:space-between;font-size:10.5px"><span style="color:var(--grn)">${(cur.pr*(1-i*.0006)).toFixed(2)}</span><span>${(Math.random()+.1).toFixed(2)}</span></div>`;
+  document.getElementById('asks').innerHTML=a;document.getElementById('bids').innerHTML=b;
+}
+function chart(){let d='M 8 80';for(let x=35;x<=350;x+=35)d+=` L ${x} ${(55+Math.sin(x*.09)*28).toFixed(1)}`;document.getElementById('svg').innerHTML=`<path d="${d}" fill="none" stroke="#0ecb81" stroke-width="2.5"/>`}
+function sync(){
+  const tot=usdt+rwa+btc*60287.48;document.getElementById('av').innerText=usdt.toFixed(2)+' USDT';
+  document.getElementById('ptot').innerText=tot.toFixed(2);document.getElementById('psp').innerText=usdt.toFixed(2);
+  document.getElementById('prw').innerText=rwa.toFixed(2);document.getElementById('wu').innerText=usdt.toFixed(2);document.getElementById('wb').innerText=btc.toFixed(4);
+}
+function msg(m){const t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
+renderM();ob();chart();
+</script>
+</body>
+</html>
+
