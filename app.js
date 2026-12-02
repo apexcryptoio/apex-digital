@@ -467,8 +467,8 @@ function sync() {
   });
   const earnTot = (ST.earn||0) + (ST.dca||0), tot = (ST.usdt||0) + earnTot + (ST.bots||0) + holdUsd;
   const f = n => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  document.getElementById('home-bal').innerText = hideBal ? '******' : '\$' + f(tot);
-  document.getElementById('ptot').innerText = hideBal ? '******' : '\$' + f(tot);
+  document.getElementById('home-bal').innerText = hideBal ? '******' : '$' + f(tot);
+  document.getElementById('ptot').innerText = hideBal ? '******' : '$' + f(tot);
   document.getElementById('psp').innerText = f(ST.usdt); document.getElementById('prw').innerText = f(earnTot); document.getElementById('pbot').innerText = f(ST.bots);
   document.getElementById('av').innerText = f(ST.usdt) + ' USDT'; document.getElementById('wu').innerText = f(ST.usdt); document.getElementById('wb').innerText = (ST.holdings.BTC || 0).toFixed(4);
   document.getElementById('top-avatar').innerHTML = ST.avatar ? `<img src="${ST.avatar}"/>` : ST.name[0].toUpperCase();
