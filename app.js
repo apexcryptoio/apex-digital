@@ -167,3 +167,41 @@ function openSub(title, type) {
     b.innerHTML = `<div class="card" style="text-align:center;padding:24px"><div style="font-size:14px;font-weight:700">APEX Genesis Institutional Pass #0842</div><div style="font-size:11.5px;color:var(--accent);margin-top:6px">Ethereum Mainnet · Verified Custody</div></div>`;
   } else if (type === 'bots') {
     b.innerHTML = `<div class="card"><b>Spot Grid Bot · BTC/USDT</b><div style="font-size:11.5px;color:var(--green);margin:4px 0 8px">Est. APY +36.5% · 24/7 Automated Range</div><div class="ibox"><input type="number" id="bota" value="500"/></div><button class="btn-primary" style="width:100%" onclick="let v=+document.getElementById('bota').value;if(v>0&&v<=ST.usdt){ST.usdt-=v;ST.bots+=v;ST.tx.unshift({t:'Start Spot Grid Bot',a:'-'+v+' USDT',tm:new Date().toLocaleTimeString()});save();sync();closeSub();msg('Grid Bot Running')}else msg('Insufficient USDT')">Create & Run Bot</button></div>`;
+function w3Tab(t, btn) { document.querySelectorAll('.bottom-nav .nbtn').forEach(e => e.classList.remove('on')); btn.classList.add('on'); closeSub(); }
+function closeSub() { document.getElementById('drw').classList.remove('on'); }
+function goMain(v) { closeSub(); document.querySelectorAll('.view, .nbtn').forEach(el => el.classList.remove('on')); document.getElementById('v-'+v).classList.add('on'); document.getElementById('n-'+v)?.classList.add('on'); }
+function goPanel(v, p, btn) { const el = document.getElementById('v-'+v); el.querySelectorAll('.stab, .panel').forEach(e => e.classList.remove('on')); btn.classList.add('on'); document.getElementById(v+'-'+p).classList.add('on'); }
+function openModeSheet() { document.getElementById('mode-sheet').classList.add('on'); }
+function closeModeSheet() { document.getElementById('mode-sheet').classList.remove('on'); }
+function setCat(c, b) { cat = c; document.querySelectorAll('#v-markets .stab').forEach(e => e.classList.remove('on')); b.classList.add('on'); renderM(); }
+function setSort(s, b) { srt = s; document.querySelectorAll('#v-markets .sbtn').forEach(e => e.classList.remove('on')); b.classList.add('on'); renderM(); }
+function setTMode(m, b) { document.querySelectorAll('#v-trade .stab').forEach(e => e.classList.remove('on')); b.classList.add('on'); document.getElementById('tm').innerText = m; }
+function setSide(s) { side = s; document.getElementById('sb').style.background = s==='buy'?'var(--green)':'none'; document.getElementById('ss').style.background = s==='sell'?'var(--red)':'none'; document.getElementById('subbtn').style.background = s==='buy'?'var(--green)':'var(--red)'; updBtn(); }
+function updBtn() { document.getElementById('subbtn').innerText = (side==='buy'?'Buy':'Sell') + ' ' + cur.s; }
+function fillPct(p) { document.getElementById('ia').value = ((ST.usdt * p) / (+document.getElementById('ip').value || cur.pr)).toFixed(4); }
+function toggleEye() { hideBal = !hideBal; document.getElementById('eye-btn').innerText = hideBal ? '👁️ Show' : '👁️ Hide'; sync(); }
+function copyTxt(t) { navigator.clipboard?.writeText(t); msg('Copied: ' + t); }
+function msg(m) { const t = document.getElementById('toast'); t.innerText = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 1800); }
+
+async function liveTick() {
+  try {
+    const r = await fetch('https://binance.com');
+    const arr = await r.json();
+    const map = {};
+    arr.forEach(item => { if (item.symbol.endsWith('USDT')) map[item.symbol.replace('USDT', '')] = item; });
+    COINS.forEach(c => {
+      if (map[c.s]) {
+        c.pr = parseFloat(map[c.s].lastPrice);
+        c.chg = parseFloat(map[c.s].priceChangePercent);
+        const qv = parseFloat(map[c.s].quoteVolume);
+        if (qv > 0) c.vol = qv >= 1e9 ? (qv/1e9).toFixed(2)+'B' : (qv/1e6).toFixed(1)+'M';
+      }
+    });
+  } catch (e) {}
+  renderM(); sync(); ob();
+  const pFmt = cur.pr.toLocaleString('en-US', { minimumFractionDigits: cur.dec, maximumFractionDigits: cur.dec });
+  document.getElementById('tpr').innerText = pFmt; document.getElementById('mid').innerText = pFmt;
+}
+
+if (ST.logged) document.getElementById('auth-gate').classList.add('hide');
+renderM(); sync(); showOrd('open'); ob(); drawKline(); liveTick(); setInterval(liveTick, 4000);
