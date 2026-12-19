@@ -115,10 +115,10 @@ function save() {
 }
 function setLang(l) { document.getElementById('langSel').value = l; document.getElementById('authLangSel').value = l; document.querySelectorAll('[data-k]').forEach(el => { el.innerText = t(el.dataset.k); }); updBtn(); showOrd('open'); sync(); }
 function switchAuthTab(tb) { ['login','reg','reset'].forEach(k => { document.getElementById('atab-'+k).classList.toggle('on', k===tb); document.getElementById('auth-form-'+k).style.display = k===tb?'block':'none'; }); }
-function sendCode(id) { document.getElementById(id).value = '849201'; msg('Verification Code Sent: 849201'); }
-function doLogin() { const e = document.getElementById('l-email').value.trim(); if (!e) return msg('Enter email'); ST.logged = true; ST.email = e; save(); document.getElementById('auth-gate').classList.add('hide'); msg('Welcome to APEX DIGITAL'); }
-function doRegister() { const e = document.getElementById('r-email').value.trim(); if (!e) return msg('Enter email'); ST.logged = true; ST.email = e; ST.name = e.split('@')[0]; save(); document.getElementById('auth-gate').classList.add('hide'); sync(); msg('Account Created'); }
-function doResetPw() { msg('Password Reset Successful'); switchAuthTab('login'); }
+function sendCode(id) { msg('Email verification is temporarily unavailable. No code has been sent.'); }
+function doLogin() { msg('Secure sign-in is being configured. No login was performed.'); }
+function doRegister() { msg('Registration is temporarily paused while secure account verification is configured. No account has been created.'); }
+function doResetPw() { msg('Password reset is temporarily unavailable. No password was changed.'); }
 function pushNav() { if (inBackNav) return; const drw = document.getElementById('drw'); if (drw && drw.classList.contains('on')) { const title = document.getElementById('dtitle').innerText, html = document.getElementById('dbody').innerHTML; if (title && html && (!NAV_STACK.length || NAV_STACK[NAV_STACK.length - 1].title !== title)) NAV_STACK.push({ title, html }); } }
 function openDrawer(title, html) { pushNav(); document.getElementById('dtitle').innerText = trText(title); document.getElementById('dbody').innerHTML = trText(html); document.getElementById('drw').classList.add('on'); }
 function closeSub() { if (NAV_STACK.length > 0) { const prev = NAV_STACK.pop(); inBackNav = true; document.getElementById('dtitle').innerText = prev.title; document.getElementById('dbody').innerHTML = prev.html; inBackNav = false; sync(); } else { document.getElementById('drw').classList.remove('on'); } }
@@ -522,7 +522,7 @@ if (cur.pr > 0) { const pFmt = cur.pr.toLocaleString('en-US', { minimumFractionD
 }
 const rwaFund = document.getElementById('rwa-fund');
 if (rwaFund) rwaFund.innerHTML = <div class="card" style="border-color:rgba(56,189,248,0.35)"><div style="display:flex;justify-content:space-between"><b>APEX U.S. Treasury Yield Fund</b><span class="chg-pill up" style="min-width:auto;padding:2px 7px">5.80% APY</span></div><p style="font-size:11.5px;color:var(--text-2);margin:6px 0">100% backed by short-term U.S. T-Bills · Daily USDT payout.</p><button class="btn-primary" style="width:100%" onclick="openSub('APEX U.S. Treasury Fund','fund')">Subscribe Fund</button></div><div class="card" style="border-color:rgba(16,185,129,0.35)"><div style="display:flex;justify-content:space-between"><b>AI & Semiconductor Alpha Fund</b><span class="chg-pill up" style="min-width:auto;padding:2px 7px">+24.6% 30D</span></div><p style="font-size:11.5px;color:var(--text-2);margin:6px 0">Algorithmic basket of NVDAx, MSFTx, AAPLx & AI tokens.</p><button class="btn-primary" style="width:100%" onclick="openSub('AI & Semiconductor Fund','fund')">Subscribe Fund</button></div>;
-if (ST.logged) document.getElementById('auth-gate').classList.add('hide');
+document.getElementById('auth-gate').classList.remove('hide');
 renderM(); sync(); showOrd('open'); ob(); drawKline(); liveTick(); setInterval(liveTick, 4000);
 // ================= 兼容映射：打通 index.html 所有新旧按钮名称 =================
 const renderWeb3App = launchStandaloneWeb3;
